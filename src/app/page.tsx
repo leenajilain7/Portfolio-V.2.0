@@ -1,42 +1,90 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 const links = ["About", "Education", "Experience", "Writing", "Skills", "Projects", "Contact"];
 const videoPath = "/videos/leena-hero.mp4";
 
-function CharacterStage() {
+function CharacterStage({ videoRef }: { videoRef: RefObject<HTMLVideoElement | null> }) {
+  const [muted, setMuted] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
+  function toggleSound() {
+    setMuted((isMuted) => !isMuted);
+  }
+
   return (
-    <div className="character-stage" aria-label="Character video placeholder">
-      <div className="stage-glow" />
-      <div className="stage-orbit orbit-one" />
-      <div className="stage-orbit orbit-two" />
-      <div className="stage-note">
-        <span className="note-dot" />
-        <span>Thoughtful by design</span>
-      </div>
+    <div className="character-stage" aria-label="Leena's introduction video">
       <video
+        ref={videoRef}
         className="hero-video"
         src={videoPath}
         autoPlay
-        muted
+        muted={muted}
         loop
         playsInline
-        aria-label="Leena’s animated character"
+        aria-label={`Leena’s animated character, ${videoPlaying ? "playing" : "paused"}`}
+        onPlay={() => setVideoPlaying(true)}
+        onPause={() => setVideoPlaying(false)}
+        onLoadedData={(event) => event.currentTarget.classList.add("video-ready")}
+        onCanPlay={(event) => event.currentTarget.classList.add("video-ready")}
         onError={(event) => event.currentTarget.classList.add("video-unavailable")}
       />
       <div className="video-fallback" aria-hidden="true">
-        <div className="fallback-halo" />
-        <div className="fallback-spark spark-a">✳</div>
-        <div className="fallback-spark spark-b">✦</div>
-        <div className="fallback-caption"><span>YOUR STORY, IN MOTION</span><strong>Something lovely<br />is taking shape.</strong></div>
+        <span>INTRODUCING LEENA</span>
       </div>
+      <button className="video-sound-toggle" type="button" onClick={toggleSound} aria-label={muted ? "Turn video sound on" : "Mute video"} aria-pressed={!muted}>
+        {muted ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>}
+        <span>{muted ? "Sound off" : "Sound on"}</span>
+      </button>
     </div>
   );
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const video = videoRef.current;
+    if (!hero || !video) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let heroVisible = false;
+
+    const syncPlayback = () => {
+      if (!heroVisible || reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+
+      if (video.autoplay && video.paused) {
+        void video.play().catch(() => {
+          // The browser can still deny playback; keep its current state and sound preference.
+        });
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        heroVisible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+        syncPlayback();
+      },
+      { threshold: [0, 0.1] },
+    );
+
+    const handleMotionPreferenceChange = () => syncPlayback();
+    observer.observe(hero);
+    reducedMotion.addEventListener("change", handleMotionPreferenceChange);
+
+    return () => {
+      observer.disconnect();
+      reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
+      video.pause();
+    };
+  }, []);
 
   return (
     <main id="home">
@@ -51,7 +99,8 @@ export default function Home() {
         </button>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero" ref={heroRef} aria-labelledby="hero-title">
+        <CharacterStage videoRef={videoRef} />
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> SOFTWARE DEVELOPER <span className="eyebrow-star">✳</span></div>
           <h1 id="hero-title">LEENA<br /><span>JILAIN</span><span className="title-period">.</span></h1>
@@ -65,7 +114,6 @@ export default function Home() {
             <span>FIND ME ON</span><a href="#github" aria-label="GitHub link placeholder">GitHub <span>↗</span></a><i /> <a href="#linkedin" aria-label="LinkedIn link placeholder">LinkedIn <span>↗</span></a>
           </div>
         </div>
-        <div className="hero-visual"><CharacterStage /><div className="visual-index"><span>01</span><i /> A LITTLE INTRODUCTION</div></div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-arrow">↓</span><span className="bottom-location">BASED IN SRI LANKA <b>·</b> AVAILABLE FOR OPPORTUNITIES</span></div>
       </section>
 
