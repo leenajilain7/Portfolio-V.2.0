@@ -219,3 +219,42 @@ h1{font-size:clamp(68px,8vw,112px);line-height:.83;letter-spacing:-.085em;margin
 @media(max-width:680px){.contact-section{padding:70px 6% 76px}.contact-content{grid-template-columns:1fr;gap:30px}.contact-intro h2{font-size:43px}.contact-links{margin-top:22px}.contact-form{padding:22px 18px}.contact-form-heading h3{font-size:24px}}
 @media(max-width:420px){.contact-links{grid-template-columns:1fr}.contact-form-grid{grid-template-columns:1fr}.contact-field-wide{grid-column:auto}.resume-card{gap:7px;padding:12px 9px}.resume-view,.resume-download{padding:0 8px;font-size:8px}.contact-form-footer{align-items:flex-start;flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.contact-link-card,.resume-view,.resume-download,.contact-field input,.contact-field textarea,.contact-submit{transition:none}.contact-link-card:hover,.contact-submit:hover{transform:none}}
+/* Phase 6 motion polish */
+.main-nav>a:not(.nav-contact){position:relative;transition:color .18s ease}
+.main-nav>a:not(.nav-contact)::after{content:"";position:absolute;right:0;bottom:-7px;left:0;height:1px;background:#8c70b6;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.main-nav>a:not(.nav-contact):hover::after,.main-nav>a:not(.nav-contact)[aria-current="location"]::after{transform:scaleX(1)}
+.main-nav>a[aria-current="location"]{color:#7659bb}
+.nav-contact{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.nav-contact:hover{border-color:#c6b4dd;background:#f4eff9;transform:translateY(-1px)}
+.site-header a:focus-visible,.menu-toggle:focus-visible,.hero-actions a:focus-visible,.social-links a:focus-visible,.project-link:focus-visible,.more-project-card a:focus-visible,.writing-article-card>a:focus-visible,.writing-profile-button:focus-visible{outline:3px solid #b9a3df;outline-offset:4px;border-radius:3px}
+.menu-toggle{transition:border-color .18s ease,background .18s ease}
+.menu-toggle:hover{border-color:#c6b4dd;background:#f8f5fb}
+.button-primary:hover{box-shadow:0 12px 26px #7659bb38}
+.social-links a{display:inline-flex;align-items:center;transition:color .18s ease,transform .18s ease}
+.social-links a:hover{transform:translateY(-1px);color:#7659bb}
+.hero-copy [data-hero-enter]{animation:hero-copy-enter .68s cubic-bezier(.2,.7,.25,1) both}
+.hero-copy [data-hero-enter="eyebrow"]{animation-delay:40ms}
+.hero-copy [data-hero-enter="heading"]{animation-delay:110ms}
+.hero-copy [data-hero-enter="description"]{animation-delay:190ms}
+.hero-copy [data-hero-enter="intro"]{animation-delay:260ms}
+.hero-copy [data-hero-enter="actions"]{animation-delay:330ms}
+@keyframes hero-copy-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.motion-ready [data-reveal]{opacity:0;translate:0 14px;transition:opacity .56s cubic-bezier(.2,.7,.25,1),translate .56s cubic-bezier(.2,.7,.25,1)}
+.motion-ready [data-reveal].is-revealed{opacity:1;translate:0 0}
+.skill-category:focus-within,.project-card:focus-within,.more-project-card:focus-within,.writing-article-card:focus-within{border-color:#bba8d2;box-shadow:0 12px 30px #392a4d12}
+.contact-submit[data-sending="true"]{gap:10px}
+.contact-submit[data-sending="true"]::after{content:"";width:12px;height:12px;border:1.5px solid #ffffffc9;border-right-color:transparent;border-radius:50%;animation:contact-spinner .75s linear infinite}
+@keyframes contact-spinner{to{rotate:360deg}}
+.contact-feedback{transition:color .18s ease,opacity .18s ease,translate .18s ease}
+.contact-feedback[data-state="idle"]{opacity:0;translate:0 2px}
+.contact-feedback[data-state="sending"]{color:#695187}
+.contact-feedback[data-state="success"]{color:#594071}
+.contact-feedback[data-state="error"]{color:#8d3d58}
+@media(max-width:680px){.main-nav>a:not(.nav-contact)::after{right:auto;bottom:7px;width:34px}.hero-copy [data-hero-enter]{animation-duration:.55s}.motion-ready [data-reveal]{translate:0 9px}}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy [data-hero-enter]{animation:none}
+  .motion-ready [data-reveal],.motion-ready [data-reveal].is-revealed{opacity:1;translate:0 0;transition:none}
+  .main-nav>a:not(.nav-contact)::after{transition:none}
+  .contact-submit[data-sending="true"]::after{animation:none;border-right-color:#ffffffc9;border-top-color:transparent}
+  .contact-feedback{transition:none}
+}

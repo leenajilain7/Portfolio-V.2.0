@@ -6,7 +6,7 @@ const emptyProjects = portfolioProjects.filter((project) => project.group === "e
 
 function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
-    <article className="project-card">
+    <article className="project-card" data-reveal>
       {project.screenshot ? (
         <div className="project-image-wrap">
           {/* This is a genuine simulator screenshot stored in the TaskFlow repository. */}
@@ -56,7 +56,7 @@ export function ProjectsSection() {
       </div>
       <div className="more-projects-grid">
         {moreProjects.map((project) => (
-          <article className="more-project-card" key={project.repository}>
+          <article className="more-project-card" key={project.repository} data-reveal>
             <div className="more-project-top"><span className="more-project-mark" aria-hidden="true">{project.name.slice(0, 1)}</span><span className="more-project-kind">{project.category}</span></div>
             <h4>{project.name}</h4>
             <p>{project.description}</p>

@@ -14,6 +14,7 @@ export function SkillsSection() {
             className={`skill-category${index === 0 ? " skill-category-featured" : ""}`}
             key={category.id}
             aria-labelledby={`${category.id}-title`}
+            data-reveal
           >
             <div className="skill-category-heading">
               <span className="skill-category-number">0{index + 1}</span>
