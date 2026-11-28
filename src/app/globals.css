@@ -219,6 +219,81 @@ h1{font-size:clamp(68px,8vw,112px);line-height:.83;letter-spacing:-.085em;margin
 @media(max-width:680px){.contact-section{padding:70px 6% 76px}.contact-content{grid-template-columns:1fr;gap:30px}.contact-intro h2{font-size:43px}.contact-links{margin-top:22px}.contact-form{padding:22px 18px}.contact-form-heading h3{font-size:24px}}
 @media(max-width:420px){.contact-links{grid-template-columns:1fr}.contact-form-grid{grid-template-columns:1fr}.contact-field-wide{grid-column:auto}.resume-card{gap:7px;padding:12px 9px}.resume-view,.resume-download{padding:0 8px;font-size:8px}.contact-form-footer{align-items:flex-start;flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.contact-link-card,.resume-view,.resume-download,.contact-field input,.contact-field textarea,.contact-submit{transition:none}.contact-link-card:hover,.contact-submit:hover{transform:none}}
+
+/* Leadership, community photographs, and verified learning records */
+.leadership-section,.certifications-section{max-width:none;padding:98px max(7.1%,calc((100% - 1160px)/2)) 100px;scroll-margin-top:28px}
+.leadership-section{background:#f8f6fc}
+.leadership-content,.certifications-content{max-width:1160px;margin:0 auto}
+.leadership-heading,.certifications-heading{max-width:680px;margin-bottom:30px}
+.leadership-heading h2,.certifications-heading h2{font:normal clamp(36px,4.8vw,54px)/1.07 Georgia,serif;letter-spacing:-1.5px;margin:16px 0;color:#392d4c}
+.leadership-heading h2 em,.certifications-heading h2 em{font-style:normal;color:#8269ad}
+.leadership-intro,.certifications-heading>p:last-child{max-width:550px;margin:0;color:#777184;font-size:13px;line-height:1.8}
+.leadership-profile-link{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:#6f568f;font-size:11px;font-weight:650;text-decoration:none;transition:color .18s ease,translate .18s ease}
+.leadership-profile-link:hover{color:#4e376e;translate:0 -1px}
+.linkedin-mark{display:inline-grid;width:19px;height:19px;place-items:center;border-radius:4px;background:#795bb3;color:white;font-size:12px;font-weight:700}
+.leadership-timeline{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.leadership-role-card{position:relative;display:flex;min-width:0;gap:13px;padding:20px;border:1px solid #e5deed;border-radius:7px;background:#fff;box-shadow:0 10px 28px #392a4d08}
+.leadership-role-featured{border-color:#cdbddf;background:linear-gradient(145deg,#fff,#f7f2fb);box-shadow:0 12px 30px #392a4d10}
+.leadership-role-marker{flex:0 0 9px;width:9px;height:9px;margin-top:4px;border:2px solid #8b70b3;border-radius:50%;background:#f8f6fc;box-shadow:0 0 0 4px #8b70b31a}
+.leadership-role-copy{min-width:0;flex:1}
+.activity-type{margin:0 0 13px;color:#80669f;font-size:8px;font-weight:700;letter-spacing:1.25px}
+.leadership-role-card h3,.gallery-heading h3{margin:0;color:#40344f;font:normal 18px/1.35 Georgia,serif}
+.leadership-role-organization{margin:7px 0 14px;color:#766c81;font-size:10px;line-height:1.6}
+.leadership-role-dates{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:0;padding-top:10px;border-top:1px solid #eee9f3}
+.leadership-role-dates div{min-width:0}
+.leadership-role-dates dt{margin:0 0 4px;color:#95899f;font-size:8px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.leadership-role-dates dd{margin:0;color:#645a70;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.community-galleries{display:grid;gap:31px;margin-top:43px}
+.gallery-heading{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:15px}
+.community-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.community-photo-card{min-width:0;padding:0;overflow:hidden;border:1px solid #e6dfed;border-radius:7px;background:#fff;text-align:left;cursor:zoom-in;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.community-photo-card:hover{transform:translateY(-3px);border-color:#c9b8dc;box-shadow:0 14px 30px #392a4d12}
+.community-photo-image{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#f1edf5}
+.community-photo-image img{object-fit:contain;padding:4px;transition:transform .3s ease}
+.community-photo-card:hover .community-photo-image img{transform:scale(1.025)}
+.community-photo-caption{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 13px;color:#59496c;font-size:10px;line-height:1.5}
+.community-photo-caption b{flex:0 0 auto;color:#8065a5;font-size:14px}
+.photo-preview{width:min(1100px,calc(100vw - 28px));max-width:none;max-height:calc(100vh - 28px);padding:12px;border:1px solid #d8cde3;border-radius:9px;background:#fbf9fd;color:#463b55;box-shadow:0 24px 80px #160d25a8}
+.photo-preview::backdrop{background:#20162dc9;backdrop-filter:blur(3px)}
+.photo-preview-inner{position:relative;height:min(78vh,800px);min-height:220px;padding-top:37px}
+.photo-preview-inner img{object-fit:contain}
+.photo-preview-inner p{position:absolute;right:12px;bottom:0;left:12px;z-index:1;margin:0;padding:9px 12px;border-radius:3px;background:#fbf9f0e8;color:#51465e;font-size:11px;line-height:1.5}
+.photo-preview-close{position:absolute;z-index:2;top:0;right:0;width:34px;height:34px;border:1px solid #d9cfe5;border-radius:50%;background:#fff;color:#554467;font-size:24px;line-height:1;cursor:pointer}
+.photo-preview-close:focus-visible,.community-photo-card:focus-visible,.certification-card:focus-visible{outline:3px solid #b9a3df;outline-offset:3px}
+.certifications-section{background:linear-gradient(135deg,#e9e3f1 0%,#f3eff8 100%)}
+.certifications-heading>p:last-child{margin-top:0}
+.certification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.achievement-highlight{position:relative;max-width:480px;margin:26px 0 20px;padding:20px 22px;border:1px solid #cdbddf;border-radius:7px;background:linear-gradient(145deg,#fff,#f7f2fb);box-shadow:0 12px 30px #392a4d0b}
+.achievement-highlight h3{margin:0 0 6px;color:#40344f;font:normal 20px/1.35 Georgia,serif}
+.achievement-highlight>p:not(.activity-type){margin:0;color:#777184;font-size:10px;line-height:1.5}
+.achievement-highlight time{display:block;margin-top:10px;color:#887d92;font-size:9px}
+.certification-card{min-width:0;min-height:148px;padding:12px;border:1px solid #e2d9ec;border-radius:6px;background:#fff;box-shadow:0 10px 24px #392a4d08;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:inherit}
+.certification-card-linked{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.certification-card-linked:hover{transform:translateY(-3px);border-color:#bda9d3;box-shadow:0 15px 28px #392a4d12}
+.certificate-thumbnail{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:13px;overflow:hidden;border:1px solid #eee9f3;border-radius:4px;background:#f5f2f8}
+.certificate-thumbnail img{object-fit:contain;padding:3px}
+.certificate-proof{margin-bottom:9px;color:#745b92;font-size:8px;font-weight:700;letter-spacing:.65px;line-height:1.5}
+.certificate-proof[data-proof="listed"]{color:#948a9d}
+.certification-card h3{margin:0 0 7px;color:#40344f;font:normal 15px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.certification-card>p{margin:0;color:#777184;font-size:10px;line-height:1.5}
+.certification-card time{margin-top:auto;padding-top:11px;color:#887d92;font-size:9px}
+@media(max-width:900px){.leadership-section,.certifications-section{padding:80px 5% 84px}.leadership-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.community-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.leadership-section,.certifications-section{padding:68px 6% 72px}.leadership-heading,.certifications-heading{margin-bottom:23px}.leadership-heading h2,.certifications-heading h2{font-size:40px}.leadership-timeline,.community-photo-grid,.certification-grid{grid-template-columns:1fr}.leadership-role-card{padding:18px}.community-galleries{gap:26px;margin-top:34px}.community-photo-image{aspect-ratio:16/10}.certification-card{min-height:132px}.achievement-highlight{margin-top:21px}.photo-preview{padding:8px}.photo-preview-inner{height:72vh}.photo-preview-inner p{right:5px;bottom:0;left:5px}}
+@media(max-width:420px){.contact-links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.community-photo-card,.community-photo-image img,.certification-card-linked,.leadership-profile-link{transition:none}.community-photo-card:hover,.community-photo-card:hover .community-photo-image img,.certification-card-linked:hover{transform:none;translate:0}}
+
+/* Collapse the longer section menu at tablet widths. */
+@media(max-width:1000px){
+  .site-header{position:relative;z-index:20}
+  .menu-toggle{display:flex;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .menu-toggle span{height:1px;width:15px;background:#4d405e}
+  .main-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:14px 6% 20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px #34234a0c;align-items:stretch;gap:0}
+  .main-nav.nav-open{display:flex;flex-direction:column}
+  .main-nav>a:not(.nav-contact){padding:12px 2px;border-bottom:1px solid #f1edf5}
+  .main-nav>a:not(.nav-contact)::after{right:auto;bottom:6px;width:34px}
+  .nav-contact{margin-top:13px;text-align:center}
+}
+
 /* Phase 6 motion polish */
 .main-nav>a:not(.nav-contact){position:relative;transition:color .18s ease}
 .main-nav>a:not(.nav-contact)::after{content:"";position:absolute;right:0;bottom:-7px;left:0;height:1px;background:#8c70b6;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
