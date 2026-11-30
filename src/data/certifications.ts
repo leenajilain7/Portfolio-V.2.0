@@ -1,7 +1,8 @@
 export type Certification = {
   name: string;
-  issuer: string;
+  issuer?: string;
   date?: string;
+  description?: string;
   proof?: string;
   thumbnail?: string;
 };
