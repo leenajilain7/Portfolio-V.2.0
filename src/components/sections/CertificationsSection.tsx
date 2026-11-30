@@ -19,6 +19,7 @@ export function CertificationsSection() {
   const previewRef = useRef<HTMLDialogElement>(null);
   const activeCertificate = certifications[activeIndex];
   const pageCount = certifications.length;
+  const nextCertificate = certifications[(activeIndex + 1) % pageCount];
 
   const goTo = useCallback((nextIndex: number, nextDirection: "next" | "previous") => {
     setDirection(nextDirection);
@@ -101,9 +102,7 @@ export function CertificationsSection() {
         </article>
 
         <div
-          className="certificate-book"
-          role="group"
-          aria-roledescription="vertical certificate slideshow"
+          className="certificate-book-stack"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocusCapture={() => setHasFocus(true)}
@@ -113,91 +112,101 @@ export function CertificationsSection() {
             }
           }}
           onKeyDown={onKeyDown}
-          aria-label="Certificate book. Use the up and down arrow keys to change pages."
-          tabIndex={0}
         >
-          <div className={"certificate-book-page page-" + direction} key={activeCertificate.name}>
-            <div className="certificate-book-art">
-              {activeCertificate.thumbnail ? (
-                <button
-                  className="certificate-image-button"
-                  type="button"
-                  onClick={() => setPreviewOpen(true)}
-                  aria-label={"Open larger preview of " + activeCertificate.name + " certificate"}
-                >
-                  <Image
-                    src={activeCertificate.thumbnail}
-                    alt={imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 700px) 88vw, (max-width: 1050px) 82vw, 52vw"
-                  />
-                  <span className="certificate-zoom-hint" aria-hidden="true">View full certificate ↗</span>
-                </button>
-              ) : (
-                <div className="certificate-image-unavailable" aria-label="Certificate image unavailable">
-                  <span className="certificate-book-glyph" aria-hidden="true">✳</span>
-                  <span>Certificate image unavailable</span>
-                </div>
-              )}
-            </div>
-
-            <div className="certificate-book-details">
-              <p className="certificate-page-label">CERTIFICATE {String(activeIndex + 1).padStart(2, "0")}</p>
-              <h3>{activeCertificate.name}</h3>
-              {activeCertificate.issuer && <p className="certificate-issuer">{activeCertificate.issuer}</p>}
-              {activeCertificate.date && <p className="certificate-date"><span>Issued</span><time>{activeCertificate.date}</time></p>}
-              {activeCertificate.description && <p className="certificate-description">{activeCertificate.description}</p>}
-              {activeCertificate.proof && (
-                <a className="certificate-original-link" href={activeCertificate.proof} target="_blank" rel="noopener noreferrer">
-                  View original PDF <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {!activeCertificate.proof && <p className="certificate-record-note">Listed on CV / LinkedIn · no certificate file available</p>}
-            </div>
+            <div className={"certificate-book-next page-" + direction} key={activeIndex} aria-hidden="true">
+            <span className="certificate-book-next-label">UP NEXT · {String(((activeIndex + 1) % pageCount) + 1).padStart(2, "0")}</span>
+            <strong>{nextCertificate.name}</strong>
           </div>
+          <div
+            className="certificate-book"
+            role="group"
+            aria-roledescription="vertical certificate slideshow"
+            aria-label="Certificate book. Use the up and down arrow keys to change pages."
+            tabIndex={0}
+          >
+            <div className={"certificate-book-page page-" + direction} key={activeCertificate.name}>
+              <div className="certificate-book-art">
+                {activeCertificate.thumbnail ? (
+                  <button
+                    className="certificate-image-button"
+                    type="button"
+                    onClick={() => setPreviewOpen(true)}
+                    aria-label={"Open larger preview of " + activeCertificate.name + " certificate"}
+                  >
+                    <Image
+                      src={activeCertificate.thumbnail}
+                      alt={imageAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 700px) 88vw, (max-width: 1050px) 82vw, 52vw"
+                    />
+                    <span className="certificate-zoom-hint" aria-hidden="true">View full certificate ↗</span>
+                  </button>
+                ) : (
+                  <div className="certificate-image-unavailable" aria-label="Certificate image unavailable">
+                    <span className="certificate-book-glyph" aria-hidden="true">✳</span>
+                    <span>Certificate image unavailable</span>
+                  </div>
+                )}
+              </div>
 
-          <div className="certificate-book-controls">
-            <div className="certificate-control-row">
-              <button
-                className="certificate-control-button"
-                type="button"
-                onClick={() => goTo(activeIndex - 1, "previous")}
-                aria-label="Previous certificate"
-              >
-                <span aria-hidden="true">↑</span><span>Previous</span>
-              </button>
-              <button
-                className="certificate-play-button"
-                type="button"
-                onClick={() => setAutoplayEnabled((enabled) => !enabled)}
-                aria-label={autoplayEnabled ? "Pause certificate slideshow" : "Play certificate slideshow"}
-                aria-pressed={!autoplayEnabled}
-              >
-                <span aria-hidden="true">{autoplayEnabled ? "Ⅱ" : "▶"}</span>
-                <span>{autoplayEnabled ? "Pause" : "Play"}</span>
-              </button>
-              <button
-                className="certificate-control-button"
-                type="button"
-                onClick={() => goTo(activeIndex + 1, "next")}
-                aria-label="Next certificate"
-              >
-                <span>Next</span><span aria-hidden="true">↓</span>
-              </button>
+              <div className="certificate-book-details">
+                <p className="certificate-page-label">CERTIFICATE {String(activeIndex + 1).padStart(2, "0")}</p>
+                <h3>{activeCertificate.name}</h3>
+                {activeCertificate.issuer && <p className="certificate-issuer">{activeCertificate.issuer}</p>}
+                {activeCertificate.date && <p className="certificate-date"><span>Issued</span><time>{activeCertificate.date}</time></p>}
+                {activeCertificate.description && <p className="certificate-description">{activeCertificate.description}</p>}
+                {activeCertificate.proof && (
+                  <a className="certificate-original-link" href={activeCertificate.proof} target="_blank" rel="noopener noreferrer">
+                    View original PDF <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {!activeCertificate.proof && <p className="certificate-record-note">Listed on CV / LinkedIn · no certificate file available</p>}
+              </div>
             </div>
-            <div
-              className="certificate-progress"
-              role="progressbar"
-              aria-label="Certificate book progress"
-              aria-valuemin={1}
-              aria-valuemax={pageCount}
-              aria-valuenow={activeIndex + 1}
-              aria-valuetext={"Page " + (activeIndex + 1) + " of " + pageCount}
-            >
-              <span style={{ width: progress + "%" }} />
+
+            <div className="certificate-book-controls">
+              <div className="certificate-control-row">
+                <button
+                  className="certificate-control-button"
+                  type="button"
+                  onClick={() => goTo(activeIndex - 1, "previous")}
+                  aria-label="Previous certificate"
+                >
+                  <span aria-hidden="true">↑</span><span>Previous</span>
+                </button>
+                <button
+                  className="certificate-play-button"
+                  type="button"
+                  onClick={() => setAutoplayEnabled((enabled) => !enabled)}
+                  aria-label={autoplayEnabled ? "Pause certificate slideshow" : "Play certificate slideshow"}
+                  aria-pressed={!autoplayEnabled}
+                >
+                  <span aria-hidden="true">{autoplayEnabled ? "Ⅱ" : "▶"}</span>
+                  <span>{autoplayEnabled ? "Pause" : "Play"}</span>
+                </button>
+                <button
+                  className="certificate-control-button"
+                  type="button"
+                  onClick={() => goTo(activeIndex + 1, "next")}
+                  aria-label="Next certificate"
+                >
+                  <span>Next</span><span aria-hidden="true">↓</span>
+                </button>
+              </div>
+              <div
+                className="certificate-progress"
+                role="progressbar"
+                aria-label="Certificate book progress"
+                aria-valuemin={1}
+                aria-valuemax={pageCount}
+                aria-valuenow={activeIndex + 1}
+                aria-valuetext={"Page " + (activeIndex + 1) + " of " + pageCount}
+              >
+                <span style={{ width: progress + "%" }} />
+              </div>
+              <p className="certificate-page-count"><span>{String(activeIndex + 1).padStart(2, "0")}</span> / {String(pageCount).padStart(2, "0")}</p>
             </div>
-            <p className="certificate-page-count"><span>{String(activeIndex + 1).padStart(2, "0")}</span> / {String(pageCount).padStart(2, "0")}</p>
           </div>
         </div>
       </div>
