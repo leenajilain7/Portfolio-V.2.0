@@ -82,13 +82,23 @@ export function CertificationsSection() {
       aria-labelledby="certifications-title"
     >
       <div className="certifications-content">
-        <div className="section-heading certifications-heading">
-          <p className="section-kicker">LEARNING &amp; DEVELOPMENT</p>
-          <h2 id="certifications-title">Certifications &amp;<br /><em>Achievements</em></h2>
-          <p>A collection of courses and learning milestones gathered along the way.</p>
+        <div className="certifications-heading-row">
+          <div className="section-heading certifications-heading">
+            <p className="section-kicker">LEARNING &amp; DEVELOPMENT</p>
+            <h2 id="certifications-title">Certifications &amp;<br /><em>Achievements</em></h2>
+            <p>A collection of courses and learning milestones gathered along the way.</p>
+          </div>
         </div>
 
-        <div className="certification-grid" aria-label="Certifications and achievements">
+        <div className="certification-grid" id="certification-grid" aria-label="Certifications and achievements">
+          {certifications.map((certificate) => (
+            <CertificationCard
+              key={certificate.name}
+              certificate={certificate}
+              onPreview={setSelectedCertificate}
+            />
+          ))}
+
           {achievements.map((achievement) => (
             <article className="certification-card certification-card-achievement" key={achievement.title}>
               <div className="certification-card-media">
@@ -107,14 +117,6 @@ export function CertificationsSection() {
                 <time className="certification-card-date">{achievement.year}</time>
               </div>
             </article>
-          ))}
-
-          {certifications.map((certificate) => (
-            <CertificationCard
-              key={certificate.name}
-              certificate={certificate}
-              onPreview={setSelectedCertificate}
-            />
           ))}
         </div>
       </div>
