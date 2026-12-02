@@ -193,9 +193,7 @@ export default function Home() {
             <a className="button-primary" href="#projects">View My Projects <span aria-hidden="true">↗</span></a>
             <a className="button-secondary" href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="social-links" aria-label="Social links">
-            <span>FIND ME ON</span><a href="https://github.com/leenajilain7" target="_blank" rel="noopener noreferrer" aria-label="Leena Jilain on GitHub">GitHub <span>↗</span></a><i /> <a href="https://www.linkedin.com/in/leena-jilain/" target="_blank" rel="noopener noreferrer" aria-label="Leena Jilain on LinkedIn">LinkedIn <span>↗</span></a>
-          </div>
+          <a className="hero-profile-link" href="#contact">Explore my profiles <span aria-hidden="true">↓</span></a>
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-arrow">↓</span><span className="bottom-location">BASED IN SRI LANKA <b>·</b> AVAILABLE FOR OPPORTUNITIES</span></div>
       </section>

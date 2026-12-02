@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { communityGalleries, leadershipRoles } from "@/data/leadership";
 
-const linkedInUrl = "https://www.linkedin.com/in/leena-jilain/";
 type PhotoSelection = { galleryIndex: number; photoIndex: number };
 
 export function LeadershipSection() {
@@ -37,9 +36,6 @@ export function LeadershipSection() {
           <p className="section-kicker">COMMUNITY & LEADERSHIP</p>
           <h2 id="leadership-title">Leadership &amp;<br /><em>Extracurricular Activities</em></h2>
           <p className="leadership-intro">Contributing to student communities through committee and team roles.</p>
-          <a className="leadership-profile-link" href={linkedInUrl} target="_blank" rel="noopener noreferrer">
-            <span className="linkedin-mark" aria-hidden="true">in</span> View LinkedIn profile <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
         <div className="leadership-timeline" aria-label="Leadership and extracurricular roles">

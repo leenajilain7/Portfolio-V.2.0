@@ -7,10 +7,22 @@ type ContactField = "name" | "email" | "subject" | "message";
 type ContactErrors = Partial<Record<ContactField, string>>;
 
 const contactLinks = [
-  { label: "GitHub", detail: "Explore my work", href: "https://github.com/leenajilain7", mark: "GH" },
-  { label: "LinkedIn", detail: "Connect professionally", href: "https://www.linkedin.com/in/leena-jilain/", mark: "in" },
-  { label: "Medium", detail: "Read my writing", href: "https://medium.com/@leenajilain604", mark: "M" },
-];
+  { label: "GitHub", detail: "Explore my work", href: "https://github.com/leenajilain7", icon: "github" },
+  { label: "LinkedIn", detail: "Connect professionally", href: "https://www.linkedin.com/in/leena-jilain/", icon: "linkedin" },
+  { label: "Medium", detail: "Read my writing", href: "https://medium.com/@leenajilain604", icon: "medium" },
+] as const;
+
+function ProfileIcon({ icon }: { icon: (typeof contactLinks)[number]["icon"] }) {
+  if (icon === "github") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.08-1.16 3.08-1.16.61 1.56.23 2.71.12 3 .72.79 1.15 1.8 1.15 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z" /></svg>;
+  }
+
+  if (icon === "linkedin") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" /></svg>;
+  }
+
+  return <span className="contact-link-medium-mark" aria-hidden="true">M</span>;
+}
 
 function validateContactForm(form: HTMLFormElement): ContactErrors {
   const data = new FormData(form);
@@ -102,7 +114,7 @@ export function ContactSection() {
           <div className="contact-links" aria-label="Contact profiles">
             {contactLinks.map((link) => (
               <a className="contact-link-card" href={link.href} key={link.label} target="_blank" rel="noopener noreferrer">
-                <span className="contact-link-mark" aria-hidden="true">{link.mark}</span>
+                <span className={`contact-link-mark contact-link-mark-${link.icon}`}><ProfileIcon icon={link.icon} /></span>
                 <span className="contact-link-copy"><strong>{link.label}</strong><small>{link.detail}</small></span>
                 <span className="contact-link-arrow" aria-hidden="true">↗</span>
               </a>
