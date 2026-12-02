@@ -1,203 +1,19 @@
-"use client";
-
-import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
+import { CertificationsSection } from "@/components/sections/CertificationsSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { LeadershipSection } from "@/components/sections/LeadershipSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { TechnicalWritingSection } from "@/components/sections/TechnicalWritingSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { LeadershipSection } from "@/components/sections/LeadershipSection";
-import { CertificationsSection } from "@/components/sections/CertificationsSection";
-
-const links = ["About", "Experience", "Education", "Leadership", "Certifications", "Skills", "Projects", "Writing", "Contact"];
-const videoPath = "/videos/leena-hero.mp4";
-
-function CharacterStage({ videoRef }: { videoRef: RefObject<HTMLVideoElement | null> }) {
-  const [muted, setMuted] = useState(true);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-
-  function toggleSound() {
-    setMuted((isMuted) => !isMuted);
-  }
-
-  return (
-    <div className="character-stage" aria-label="Leena's introduction video">
-      <video
-        ref={videoRef}
-        className="hero-video"
-        src={videoPath}
-        autoPlay
-        muted={muted}
-        loop
-        playsInline
-        aria-label={`Leena’s animated character, ${videoPlaying ? "playing" : "paused"}`}
-        onPlay={() => setVideoPlaying(true)}
-        onPause={() => setVideoPlaying(false)}
-        onLoadedData={(event) => event.currentTarget.classList.add("video-ready")}
-        onCanPlay={(event) => event.currentTarget.classList.add("video-ready")}
-        onError={(event) => event.currentTarget.classList.add("video-unavailable")}
-      />
-      <div className="video-fallback" aria-hidden="true">
-        <span>INTRODUCING LEENA</span>
-      </div>
-      <button className="video-sound-toggle" type="button" onClick={toggleSound} aria-label={muted ? "Turn video sound on" : "Mute video"} aria-pressed={!muted}>
-        {muted ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 6 6m0-6-6 6"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/></svg>}
-        <span>{muted ? "Sound off" : "Sound on"}</span>
-      </button>
-    </div>
-  );
-}
+import { HeroSection } from "@/components/HeroSection";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-  const mainRef = useRef<HTMLElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const root = mainRef.current;
-    const targets = Array.from(root?.querySelectorAll<HTMLElement>("[data-reveal]") ?? []);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let revealObserver: IntersectionObserver | undefined;
-
-    const revealAll = () => {
-      root?.classList.remove("motion-ready");
-      targets.forEach((target) => target.classList.add("is-revealed"));
-    };
-
-    const observeReveals = () => {
-      revealObserver?.disconnect();
-      if (reducedMotion.matches || typeof IntersectionObserver === "undefined") {
-        revealAll();
-        return;
-      }
-
-      targets.forEach((target) => target.classList.remove("is-revealed"));
-      root?.classList.add("motion-ready");
-      // Reveal anything already in view before observing future scroll entries.
-      // This also covers pages opened directly at a section hash after browser
-      // scroll restoration has already moved the viewport.
-      targets.forEach((target) => {
-        const bounds = target.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-          target.classList.add("is-revealed");
-        }
-      });
-      revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
-
-      targets.forEach((target) => revealObserver?.observe(target));
-    };
-
-    observeReveals();
-    reducedMotion.addEventListener("change", observeReveals);
-
-    return () => {
-      revealObserver?.disconnect();
-      reducedMotion.removeEventListener("change", observeReveals);
-      root?.classList.remove("motion-ready");
-    };
-  }, []);
-
-  useEffect(() => {
-    const targets = [
-      heroRef.current,
-      ...links.map((link) => document.getElementById(link.toLowerCase())),
-    ]
-      .filter((target): target is HTMLElement => target !== null);
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (visible[0]) setActiveSection(visible[0].target.id);
-    }, { rootMargin: "-26% 0px -62% 0px", threshold: 0 });
-
-    targets.forEach((target) => observer.observe(target));
-
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const video = videoRef.current;
-    if (!hero || !video) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let heroVisible = false;
-
-    const syncPlayback = () => {
-      if (!heroVisible || reducedMotion.matches) {
-        video.pause();
-        return;
-      }
-
-      if (video.autoplay && video.paused) {
-        void video.play().catch(() => {
-          // The browser can still deny playback; keep its current state and sound preference.
-        });
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        heroVisible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
-        syncPlayback();
-      },
-      { threshold: [0, 0.1] },
-    );
-
-    const handleMotionPreferenceChange = () => syncPlayback();
-    observer.observe(hero);
-    reducedMotion.addEventListener("change", handleMotionPreferenceChange);
-
-    return () => {
-      observer.disconnect();
-      reducedMotion.removeEventListener("change", handleMotionPreferenceChange);
-      video.pause();
-    };
-  }, []);
-
   return (
-    <main ref={mainRef}>
-      <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="Leena Jilain, home" aria-current={activeSection === "home" ? "page" : undefined} onClick={() => setActiveSection("home")}><span className="wordmark-mark">L</span><span>leena<span className="wordmark-dot">.</span></span></a>
-        <nav className={menuOpen ? "main-nav nav-open" : "main-nav"} aria-label="Main navigation">
-          {links.map((link) => {
-            const id = link.toLowerCase();
-            return <a key={link} href={`#${id}`} aria-current={activeSection === id ? "location" : undefined} onClick={() => { setMenuOpen(false); setActiveSection(id); }}>{link}</a>;
-          })}
-          <a className="nav-contact" href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={() => { setMenuOpen(false); setActiveSection("contact"); }}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
-        </nav>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          <span /><span />
-        </button>
-      </header>
-
-      <section className="hero" id="home" ref={heroRef} aria-labelledby="hero-title">
-        <CharacterStage videoRef={videoRef} />
-        <div className="hero-copy">
-          <div className="eyebrow" data-hero-enter="eyebrow"><span className="eyebrow-line" /> SOFTWARE DEVELOPER <span className="eyebrow-star">✳</span></div>
-          <h1 id="hero-title" data-hero-enter="heading">LEENA<br /><span>JILAIN</span><span className="title-period">.</span></h1>
-          <p className="hero-tagline" data-hero-enter="description">Building meaningful digital<br className="desktop-break" /> experiences through code.</p>
-          <p className="hero-intro" data-hero-enter="intro">Hi, I&apos;m Leena, a Software Developer passionate about building meaningful digital experiences. I enjoy creating mobile applications and exploring technologies that solve real-world problems.</p>
-          <div className="hero-actions" data-hero-enter="actions">
-            <a className="button-primary" href="#projects">View My Projects <span aria-hidden="true">↗</span></a>
-            <a className="button-secondary" href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
-          </div>
-          <a className="hero-profile-link" href="#contact">Explore my profiles <span aria-hidden="true">↓</span></a>
-        </div>
-        <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span className="scroll-arrow">↓</span><span className="bottom-location">BASED IN SRI LANKA <b>·</b> AVAILABLE FOR OPPORTUNITIES</span></div>
-      </section>
-
+    <RevealOnScroll>
+      <SiteHeader />
+      <HeroSection />
       <section className="about-section" id="about" aria-labelledby="about-title" data-reveal>
         <figure className="about-photo-frame">
           <Image
@@ -223,6 +39,6 @@ export default function Home() {
       <TechnicalWritingSection />
       <ContactSection />
       <footer className="site-footer"><span>© {new Date().getFullYear()} Leena Jilain</span><span>MADE WITH CARE <b>✳</b></span></footer>
-    </main>
+    </RevealOnScroll>
   );
 }
