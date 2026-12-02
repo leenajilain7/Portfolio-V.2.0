@@ -1,8 +1,9 @@
 export type LeadershipRole = {
   title: string;
   organization: string;
-  startDate: string;
-  endDate: string;
+  period?: string;
+  milestone?: string;
+  photo?: { src: string; alt: string; galleryIndex: number; photoIndex: number };
   featured?: boolean;
 };
 
@@ -21,39 +22,34 @@ export const leadershipRoles: LeadershipRole[] = [
   {
     title: "Treasurer",
     organization: "Mozilla Campus Club of SLIIT",
-    startDate: "To confirm",
-    endDate: "Around July 2026 · exact date to confirm",
+    milestone: "Outgoing Treasurer handover",
+    photo: {
+      src: "/images/communities/mozilla-treasurer-handover.jpg",
+      alt: "Outgoing Treasurer Leena Jilain receiving a handover recognition at the Mozilla Campus Club of SLIIT.",
+      galleryIndex: 0,
+      photoIndex: 2,
+    },
     featured: true,
   },
   {
     title: "Subcommittee Member – TV Team and Editorial Team",
     organization: "Mozilla Campus Club of SLIIT",
-    startDate: "To confirm",
-    endDate: "To confirm",
   },
   {
     title: "Coordinator – Editorial Team",
     organization: "Mozilla Campus Club of SLIIT",
-    startDate: "To confirm",
-    endDate: "To confirm",
   },
   {
     title: "Committee Member – Design Team",
     organization: "SLIIT FOSS Community",
-    startDate: "To confirm",
-    endDate: "To confirm",
   },
   {
     title: "Member – IEEE Student Branch of SLIIT",
     organization: "IEEE",
-    startDate: "To confirm",
-    endDate: "To confirm",
   },
   {
     title: "Member – IEEE Industry Applications Society",
     organization: "IEEE",
-    startDate: "To confirm",
-    endDate: "To confirm",
   },
 ];
 

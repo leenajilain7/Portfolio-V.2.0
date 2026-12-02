@@ -45,16 +45,22 @@ export function LeadershipSection() {
         <div className="leadership-timeline" aria-label="Leadership and extracurricular roles">
           {leadershipRoles.map((role) => (
             <article className={`leadership-role-card${role.featured ? " leadership-role-featured" : ""}`} key={`${role.organization}-${role.title}`} data-reveal>
-              <span className="leadership-role-marker" aria-hidden="true" />
               <div className="leadership-role-copy">
-                <p className="activity-type">{role.featured ? "LEADERSHIP" : "EXTRACURRICULAR"}</p>
+                <p className="activity-type"><span className="leadership-role-marker" aria-hidden="true" />{role.featured ? "LEADERSHIP" : "EXTRACURRICULAR"}</p>
                 <h3>{role.title}</h3>
                 <p className="leadership-role-organization">{role.organization}</p>
-                <dl className="leadership-role-dates">
-                  <div><dt>Start</dt><dd>{role.startDate}</dd></div>
-                  <div><dt>End</dt><dd>{role.endDate}</dd></div>
-                </dl>
+                <p className="leadership-role-period">{role.period ?? "Dates not listed in available records"}</p>
+                {role.milestone && <p className="leadership-role-milestone">{role.milestone}</p>}
               </div>
+              {role.photo && <button
+                className="leadership-role-photo"
+                type="button"
+                onClick={() => setSelectedPhoto({ galleryIndex: role.photo!.galleryIndex, photoIndex: role.photo!.photoIndex })}
+                aria-label={`View ${role.photo.alt}`}
+              >
+                <Image src={role.photo.src} alt={role.photo.alt} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 42vw, 440px" />
+                <span>View handover photo <b aria-hidden="true">↗</b></span>
+              </button>}
             </article>
           ))}
         </div>
