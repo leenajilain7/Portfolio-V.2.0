@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { communityGalleries, leadershipRoles, type CommunityPhoto } from "@/data/leadership";
+import { communityGalleries, leadershipRoles } from "@/data/leadership";
 
 const linkedInUrl = "https://www.linkedin.com/in/leena-jilain/";
-type PreviewPhoto = CommunityPhoto & { caption: string };
+type PhotoSelection = { galleryIndex: number; photoIndex: number };
 
 export function LeadershipSection() {
-  const [selectedPhoto, setSelectedPhoto] = useState<PreviewPhoto | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<PhotoSelection | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const currentGallery = selectedPhoto ? communityGalleries[selectedPhoto.galleryIndex] : null;
+  const currentPhoto = currentGallery?.photos[selectedPhoto?.photoIndex ?? 0] ?? null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -20,6 +22,12 @@ export function LeadershipSection() {
   function closePreview() {
     dialogRef.current?.close();
     setSelectedPhoto(null);
+  }
+
+  function movePreview(direction: -1 | 1) {
+    if (!selectedPhoto || !currentGallery) return;
+    const photoIndex = (selectedPhoto.photoIndex + direction + currentGallery.photos.length) % currentGallery.photos.length;
+    setSelectedPhoto({ ...selectedPhoto, photoIndex });
   }
 
   return (
@@ -52,14 +60,14 @@ export function LeadershipSection() {
         </div>
 
         <div className="community-galleries">
-          {communityGalleries.map((gallery) => (
-            <div className="community-gallery" key={gallery.organization}>
+          {communityGalleries.map((gallery, galleryIndex) => (
+            <div className={`community-gallery${galleryIndex === 0 ? " community-gallery-mozilla" : " community-gallery-foss"}`} key={gallery.organization}>
               <div className="gallery-heading" data-reveal><h3>{gallery.organization}</h3></div>
               <div className="community-photo-grid">
                 {gallery.photos.map((photo, index) => (
-                  <button className="community-photo-card" type="button" key={photo.src} onClick={() => setSelectedPhoto({ ...photo, alt: `${gallery.organization}. ${photo.alt}`, caption: `Photograph ${String(index + 1).padStart(2, "0")}` })} aria-label={`Open ${gallery.organization} photograph ${index + 1}`} data-reveal>
-                    <span className="community-photo-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 680px) 88vw, (max-width: 1000px) 43vw, 360px" /></span>
-                    <span className="community-photo-caption"><span>Photograph {String(index + 1).padStart(2, "0")}</span><b aria-hidden="true">↗</b></span>
+                  <button className="community-photo-card" type="button" key={photo.src} onClick={() => setSelectedPhoto({ galleryIndex, photoIndex: index })} aria-label={`View ${photo.caption} from ${gallery.organization}`} data-reveal>
+                    <span className="community-photo-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 43vw, 360px" /></span>
+                    <span className="community-photo-caption"><span>{photo.caption}</span><b aria-hidden="true">↗</b></span>
                   </button>
                 ))}
               </div>
@@ -68,11 +76,28 @@ export function LeadershipSection() {
         </div>
       </div>
 
-      <dialog className="photo-preview" ref={dialogRef} aria-label="Community photograph preview" onClose={() => setSelectedPhoto(null)} onClick={(event) => { if (event.target === event.currentTarget) closePreview(); }}>
-        {selectedPhoto && <div className="photo-preview-inner">
+      <dialog
+        className={`photo-preview${selectedPhoto?.galleryIndex === 1 ? " photo-preview-foss" : " photo-preview-mozilla"}`}
+        ref={dialogRef}
+        aria-label={currentGallery ? `${currentGallery.organization} photo gallery` : "Community photograph preview"}
+        onClose={() => setSelectedPhoto(null)}
+        onClick={(event) => { if (event.target === event.currentTarget) closePreview(); }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") { event.preventDefault(); movePreview(-1); }
+          if (event.key === "ArrowRight") { event.preventDefault(); movePreview(1); }
+        }}
+      >
+        {currentPhoto && selectedPhoto && currentGallery && <div className="photo-preview-inner">
           <button className="photo-preview-close" type="button" onClick={closePreview} aria-label="Close photograph preview">×</button>
-          <Image src={selectedPhoto.src} alt={selectedPhoto.alt} fill sizes="96vw" />
-          <p>{selectedPhoto.caption}</p>
+          <Image src={currentPhoto.src} alt={`${currentGallery.organization}. ${currentPhoto.alt}`} fill sizes="96vw" />
+          <div className="photo-preview-footer">
+            <p>{currentPhoto.caption}</p>
+            <div className="photo-preview-navigation" aria-label="Photo navigation">
+              <button type="button" onClick={() => movePreview(-1)} aria-label="Previous photograph">←</button>
+              <span>{String(selectedPhoto.photoIndex + 1).padStart(2, "0")} / {String(currentGallery.photos.length).padStart(2, "0")}</span>
+              <button type="button" onClick={() => movePreview(1)} aria-label="Next photograph">→</button>
+            </div>
+          </div>
         </div>}
       </dialog>
     </section>
