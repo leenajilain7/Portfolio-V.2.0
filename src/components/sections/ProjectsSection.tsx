@@ -4,17 +4,22 @@ const featuredProjects = portfolioProjects.filter((project) => project.group ===
 const moreProjects = portfolioProjects.filter((project) => project.group === "more");
 const emptyProjects = portfolioProjects.filter((project) => project.group === "empty");
 
-function ProjectCard({ project }: { project: PortfolioProject }) {
+function ProjectCard({ project, index }: { project: PortfolioProject; index: number }) {
+  const displayIndex = String(index + 1).padStart(2, "0");
+
   return (
     <article className="project-card" data-reveal>
       {project.screenshot ? (
         <div className="project-image-wrap">
+          <span className="project-card-index" aria-hidden="true">{displayIndex}</span>
           {/* This is a genuine simulator screenshot stored in the TaskFlow repository. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="project-image" src={project.screenshot} alt="TaskFlow home dashboard in light mode" loading="lazy" />
         </div>
       ) : (
         <div className="project-art" aria-hidden="true">
+          <span className="project-card-index">{displayIndex}</span>
+          <span className="project-art-grid" />
           <span className="project-art-orbit project-art-orbit-one" />
           <span className="project-art-orbit project-art-orbit-two" />
           <span className="project-art-mark">{project.name.slice(0, 1)}</span>
@@ -40,14 +45,14 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
 export function ProjectsSection() {
   return (
     <section className="projects-section" id="projects" aria-labelledby="projects-title">
-      <div className="projects-heading">
-        <p className="section-kicker">SELECTED WORK &amp; EXPLORATIONS</p>
+      <div className="projects-heading" data-reveal>
+        <p className="section-kicker">07 / SELECTED WORKS</p>
         <h2 id="projects-title">Projects built<br /><em>with purpose.</em></h2>
         <p className="projects-intro">A selection of applications, learning projects, and open-source work from my public repositories.</p>
       </div>
 
       <div className="featured-projects" aria-label="Featured projects">
-        {featuredProjects.map((project) => <ProjectCard key={project.repository} project={project} />)}
+        {featuredProjects.map((project, index) => <ProjectCard key={project.repository} project={project} index={index} />)}
       </div>
 
       <div className="more-projects-heading">

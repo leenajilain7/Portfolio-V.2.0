@@ -32,9 +32,9 @@ function CertificationCard({
             <span className="certification-card-view" aria-hidden="true">View certificate <span>↗</span></span>
           </button>
         ) : (
-          <div className="certification-card-image-unavailable" aria-label="Certificate image unavailable">
-            <span className="certification-card-glyph" aria-hidden="true">✳</span>
-            <span>Certificate image unavailable</span>
+          <div className="certification-card-crest" aria-label={certificate.issuer ?? "Verified credential"}>
+            <span className="certification-card-glyph" aria-hidden="true">✦</span>
+            <span className="certification-card-crest-issuer">{certificate.issuer ?? "CERTIFIED"}</span>
           </div>
         )}
       </div>
@@ -121,9 +121,9 @@ export function CertificationsSection() {
       aria-labelledby="certifications-title"
     >
       <div className="certifications-content">
-        <div className="certifications-heading-row">
+        <div className="certifications-heading-row" data-reveal>
           <div className="section-heading certifications-heading">
-            <p className="section-kicker">LEARNING &amp; DEVELOPMENT</p>
+            <p className="section-kicker">05 / LEARNING &amp; DEVELOPMENT</p>
             <h2 id="certifications-title">Certifications &amp;<br /><em>Achievements</em></h2>
             <p>A collection of courses and learning milestones gathered along the way.</p>
           </div>
@@ -134,7 +134,7 @@ export function CertificationsSection() {
             aria-controls="certification-grid"
             onClick={toggleExpanded}
           >
-            {expanded ? "Show Less" : "See All Certificates"}
+            {expanded ? "Show Less" : `See All Certificates (${certifications.length})`}
             <span aria-hidden="true">{expanded ? "↑" : "↗"}</span>
           </button>
         </div>
@@ -165,9 +165,9 @@ export function CertificationsSection() {
           {achievements.map((achievement) => (
             <article className="certification-card certification-card-achievement" key={achievement.title}>
               <div className="certification-card-media">
-                <div className="certification-card-image-unavailable" aria-label="Achievement image unavailable">
-                  <span className="certification-card-glyph" aria-hidden="true">✳</span>
-                  <span>Achievement image unavailable</span>
+                <div className="certification-card-crest certification-card-crest-honor">
+                  <span className="certification-card-glyph" aria-hidden="true">★</span>
+                  <span className="certification-card-crest-issuer">CLASS OF {achievement.year}</span>
                 </div>
               </div>
               <div className="certification-card-content">

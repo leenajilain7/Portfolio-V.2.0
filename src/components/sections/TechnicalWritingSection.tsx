@@ -8,7 +8,7 @@ export function TechnicalWritingSection() {
       <div className="writing-content">
         <div className="writing-heading">
           <div className="writing-copy" data-reveal>
-            <p className="section-kicker">IDEAS ARE BETTER WHEN SHARED</p>
+            <p className="section-kicker">08 / IDEAS ARE BETTER WHEN SHARED</p>
             <h2 id="writing-title">Technical Writing<br /><em>&amp; Knowledge Sharing</em></h2>
             <p>
               Beyond writing code, I enjoy sharing knowledge and exploring ideas through technical writing. I publish articles about software development, technology and other skills, documenting useful insights and concepts along the way.

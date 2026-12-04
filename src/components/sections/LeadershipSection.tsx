@@ -33,30 +33,29 @@ export function LeadershipSection() {
     <section className="leadership-section" id="leadership" aria-labelledby="leadership-title">
       <div className="leadership-content">
         <div className="section-heading leadership-heading" data-reveal>
-          <p className="section-kicker">COMMUNITY & LEADERSHIP</p>
+          <p className="section-kicker">04 / COMMUNITY &amp; LEADERSHIP</p>
           <h2 id="leadership-title">Leadership &amp;<br /><em>Extracurricular Activities</em></h2>
           <p className="leadership-intro">Contributing to student communities through committee and team roles.</p>
         </div>
 
-        <div className="leadership-timeline" aria-label="Leadership and extracurricular roles">
-          {leadershipRoles.map((role) => (
-            <article className={`leadership-role-card${role.featured ? " leadership-role-featured" : ""}`} key={`${role.organization}-${role.title}`} data-reveal>
-              <div className="leadership-role-copy">
-                <p className="activity-type"><span className="leadership-role-marker" aria-hidden="true" />{role.featured ? "LEADERSHIP" : "EXTRACURRICULAR"}</p>
+        <div className="leadership-list" aria-label="Leadership and extracurricular roles">
+          {leadershipRoles.map((role, index) => (
+            <article className={`leadership-row${role.featured ? " leadership-row-featured" : ""}`} key={`${role.organization}-${role.title}`} data-reveal>
+              <div className="leadership-row-meta">
+                <span className="leadership-row-index">{String(index + 1).padStart(2, "0")}</span>
+                <p className="activity-type">
+                  <span className="leadership-role-marker" aria-hidden="true" />
+                  {role.featured ? "LEADERSHIP" : "EXTRACURRICULAR"}
+                </p>
+              </div>
+              <div className="leadership-row-main">
                 <h3>{role.title}</h3>
                 <p className="leadership-role-organization">{role.organization}</p>
-                <p className="leadership-role-period">{role.period ?? "Dates not listed in available records"}</p>
-                {role.milestone && <p className="leadership-role-milestone">{role.milestone}</p>}
               </div>
-              {role.photo && <button
-                className="leadership-role-photo"
-                type="button"
-                onClick={() => setSelectedPhoto({ galleryIndex: role.photo!.galleryIndex, photoIndex: role.photo!.photoIndex })}
-                aria-label={`View ${role.photo.alt}`}
-              >
-                <Image src={role.photo.src} alt={role.photo.alt} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 42vw, 440px" />
-                <span>View handover photo <b aria-hidden="true">↗</b></span>
-              </button>}
+              <div className="leadership-row-aside">
+                {role.milestone && <p className="leadership-role-milestone">{role.milestone}</p>}
+                {role.period && <p className="leadership-role-period">{role.period}</p>}
+              </div>
             </article>
           ))}
         </div>

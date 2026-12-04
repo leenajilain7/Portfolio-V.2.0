@@ -4,10 +4,31 @@ import { useEffect, useRef, useState } from "react";
 
 const links = ["About", "Experience", "Education", "Leadership", "Certifications", "Skills", "Projects", "Writing", "Contact"];
 
+type ThemeMode = "dark" | "light";
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme;
+    if (current === "light" || current === "dark") {
+      setTheme(current);
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme: ThemeMode = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // Ignore storage failures in restricted contexts.
+    }
+  }
 
   useEffect(() => {
     const targets = [
@@ -56,9 +77,31 @@ export function SiteHeader() {
         })}
         <a className="nav-contact" href="#contact" aria-current={activeSection === "contact" ? "location" : undefined} onClick={() => closeMenuAt("contact")}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
       </nav>
-      <button ref={toggleRef} className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
-        <span /><span />
-      </button>
+      <div className="header-controls">
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={theme === "light"}
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {theme === "dark" ? (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" />
+            </svg>
+          )}
+          <span className="theme-toggle-label">{theme === "dark" ? "Light" : "Dark"}</span>
+        </button>
+        <button ref={toggleRef} className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
+          <span /><span />
+        </button>
+      </div>
     </header>
   );
 }

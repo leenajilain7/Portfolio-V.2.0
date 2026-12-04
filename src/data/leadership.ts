@@ -23,12 +23,6 @@ export const leadershipRoles: LeadershipRole[] = [
     title: "Treasurer",
     organization: "Mozilla Campus Club of SLIIT",
     milestone: "Outgoing Treasurer handover",
-    photo: {
-      src: "/images/communities/mozilla-treasurer-handover.jpg",
-      alt: "Outgoing Treasurer Leena Jilain receiving a handover recognition at the Mozilla Campus Club of SLIIT.",
-      galleryIndex: 0,
-      photoIndex: 2,
-    },
     featured: true,
   },
   {
