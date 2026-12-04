@@ -1261,7 +1261,7 @@ main[id] {
 
 .photo-preview::backdrop,
 .certificate-preview::backdrop {
-  background: rgba(6, 5, 11, 0.84);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(8px);
 }
 
@@ -1434,7 +1434,7 @@ main[id] {
   min-width: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 42%, #241f35 0%, #12101c 100%);
+  background: var(--media-stage-bg);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1463,7 +1463,7 @@ main[id] {
   padding: 7px 11px;
   border: 1px solid var(--border-medium);
   border-radius: 999px;
-  background: rgba(9, 8, 15, 0.88);
+  background: var(--overlay-pill-bg);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
