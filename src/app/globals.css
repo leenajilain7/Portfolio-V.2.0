@@ -650,7 +650,7 @@ main[id] {
   z-index: 2;
   width: 100%;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(9, 8, 15, 0.78);
+  background: var(--hero-metrics-bg);
   backdrop-filter: blur(16px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -693,8 +693,8 @@ main[id] {
   padding: 104px clamp(20px, 5vw, 48px);
   background-color: var(--bg-obsidian);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   border-top: 1px solid var(--border-subtle);
 }
@@ -705,7 +705,7 @@ main[id] {
 .writing-section {
   position: relative;
   padding: 104px clamp(20px, 5vw, 48px);
-  background: radial-gradient(circle at 85% 12%, rgba(124, 93, 250, 0.09), transparent 46%), var(--bg-elevated);
+  background: radial-gradient(circle at 85% 12%, var(--elevated-glow), transparent 46%), var(--bg-elevated);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -735,7 +735,7 @@ main[id] {
   padding: 10px;
   border: 1px solid var(--border-medium);
   border-radius: 18px;
-  background: linear-gradient(155deg, rgba(167, 139, 250, 0.14), rgba(23, 20, 36, 0.95) 58%);
+  background: var(--about-photo-bg);
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
@@ -776,7 +776,7 @@ main[id] {
   font-size: clamp(20px, 2.1vw, 25px);
   font-weight: 500;
   line-height: 1.45;
-  color: #ede8ff;
+  color: var(--about-lead-color);
 }
 
 .about-notes {
@@ -806,7 +806,7 @@ main[id] {
   padding: clamp(26px, 3.4vw, 38px);
   border: 1px solid var(--border-medium);
   border-radius: 16px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  background: var(--experience-card-bg);
   box-shadow: var(--shadow-card);
 }
 
