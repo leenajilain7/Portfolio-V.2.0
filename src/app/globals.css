@@ -2384,7 +2384,7 @@ main[id] {
   padding: 16px 18px;
   border: 1px solid var(--border-medium);
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(124, 93, 250, 0.14), rgba(23, 20, 36, 0.96) 65%);
+  background: var(--featured-surface-bg);
 }
 
 .resume-mark {
@@ -2493,7 +2493,7 @@ main[id] {
   min-width: 0;
   border: 1px solid var(--border-medium);
   border-radius: 10px;
-  background: rgba(9, 8, 15, 0.72);
+  background: var(--input-bg);
   color: var(--text-primary);
   font: inherit;
   font-size: 14px;
@@ -2519,11 +2519,11 @@ main[id] {
 }
 
 .contact-field [aria-invalid="true"] {
-  border-color: #f472b6;
+  border-color: var(--error-border);
 }
 
 .field-error {
-  color: #f9a8d4;
+  color: var(--error-text);
   font-size: 12px;
 }
 
@@ -2607,7 +2607,7 @@ main[id] {
 }
 
 .contact-feedback[data-state="error"] {
-  color: #f9a8d4;
+  color: var(--error-text);
 }
 
 /* Footer */
@@ -2702,7 +2702,7 @@ main[id] {
     right: 0;
     top: 100%;
     padding: 16px 6% 24px;
-    background: rgba(12, 10, 20, 0.96);
+    background: var(--nav-mobile-bg);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border-medium);
     align-items: stretch;
@@ -2751,8 +2751,14 @@ main[id] {
     max-width: 380px;
   }
 
-  .leadership-role-featured {
+  .leadership-row {
     grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 12px;
+  }
+
+  .leadership-row-aside {
+    align-items: flex-start;
   }
 
   .community-photo-grid,
@@ -2830,7 +2836,6 @@ main[id] {
   }
 
   .about-notes,
-  .leadership-timeline,
   .community-photo-grid,
   .certification-grid,
   .writing-articles,
@@ -2864,9 +2869,12 @@ main[id] {
     grid-column: span 12;
   }
 
-  .education-honor-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    padding: 0 11px;
   }
 
   .resume-card {
