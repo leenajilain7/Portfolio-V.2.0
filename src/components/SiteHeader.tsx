@@ -1,28 +1,36 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const links = ["About", "Experience", "Leadership", "Certifications", "Skills", "Projects", "Writing", "Contact"];
 
 type ThemeMode = "dark" | "light";
 
+const themeChangeEvent = "portfolio-theme-change";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => window.removeEventListener(themeChangeEvent, onChange);
+}
+
+function getThemeSnapshot(): ThemeMode {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function getServerThemeSnapshot(): ThemeMode {
+  return "dark";
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme;
-    if (current === "light" || current === "dark") {
-      setTheme(current);
-    }
-  }, []);
-
   function toggleTheme() {
-    const nextTheme: ThemeMode = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
+    const nextTheme: ThemeMode = getThemeSnapshot() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
+    window.dispatchEvent(new Event(themeChangeEvent));
     try {
       localStorage.setItem("portfolio-theme", nextTheme);
     } catch {
