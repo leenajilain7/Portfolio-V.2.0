@@ -82,25 +82,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="education-section" id="education" aria-labelledby="education-title">
-        <div className="section-inner education-inner">
-          <div className="section-heading" data-reveal>
-            <p className="section-kicker">03 / EDUCATION</p>
-            <h2 id="education-title">Learning for<br /><em>what comes next.</em></h2>
-          </div>
-          <div className="education-stack">
-            <article className="education-card" data-reveal>
-              <div className="education-icon" aria-hidden="true">✳</div>
-              <div className="education-copy">
-                <p className="education-status"><span /> CURRENTLY STUDYING</p>
-                <h3>BSc (Hons) in Information Technology</h3>
-                <p>Sri Lanka Institute of Information Technology <span className="institution-short">(SLIIT)</span></p>
-              </div>
-              <span className="education-arrow" aria-hidden="true">↗</span>
-            </article>
-          </div>
-        </div>
-      </section>
       <LeadershipSection />
       <CertificationsSection />
       <SkillsSection />
