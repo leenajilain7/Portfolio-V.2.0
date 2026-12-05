@@ -112,6 +112,52 @@
   border-color: rgba(82, 55, 135, 0.14);
 }
 
+/* Shared controls and forms need clear contrast in every color mode. */
+:root[data-theme="light"] .site-header {
+  box-shadow: 0 6px 22px rgba(47, 34, 68, 0.045);
+}
+
+:root[data-theme="light"] .site-header a:focus-visible,
+:root[data-theme="light"] .theme-toggle:focus-visible,
+:root[data-theme="light"] .menu-toggle:focus-visible,
+:root[data-theme="light"] .hero-actions a:focus-visible,
+:root[data-theme="light"] .project-link:focus-visible,
+:root[data-theme="light"] .more-project-card a:focus-visible,
+:root[data-theme="light"] .writing-article-card > a:focus-visible,
+:root[data-theme="light"] .writing-profile-button:focus-visible,
+:root[data-theme="light"] .video-sound-toggle:focus-visible,
+:root[data-theme="light"] .certification-toggle:focus-visible,
+:root[data-theme="light"] .certification-card-image-button:focus-visible,
+:root[data-theme="light"] .certification-card-link:focus-visible,
+:root[data-theme="light"] .certificate-preview-close:focus-visible,
+:root[data-theme="light"] .photo-preview-close:focus-visible,
+:root[data-theme="light"] .photo-preview-navigation button:focus-visible,
+:root[data-theme="light"] .community-photo-card:focus-visible,
+:root[data-theme="light"] .leadership-role-photo:focus-visible,
+:root[data-theme="light"] .contact-link-card:focus-visible,
+:root[data-theme="light"] .contact-submit:focus-visible,
+:root[data-theme="light"] .resume-card a:focus-visible {
+  outline-color: #523787;
+}
+
+:root[data-theme="light"] .contact-field input:focus,
+:root[data-theme="light"] .contact-field textarea:focus {
+  box-shadow: 0 0 0 3px rgba(82, 55, 135, 0.17);
+}
+
+:root[data-theme="light"] .contact-feedback[data-state="success"] {
+  color: #6b4b14;
+}
+
+:root[data-theme="light"] .nav-contact {
+  border-color: rgba(82, 55, 135, 0.28);
+  background: rgba(108, 79, 164, 0.1);
+}
+
+:root[data-theme="light"] .nav-contact:hover {
+  background: rgba(108, 79, 164, 0.17);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root,
   :root * {
