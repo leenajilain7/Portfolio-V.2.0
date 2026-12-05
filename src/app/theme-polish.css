@@ -1,0 +1,64 @@
+/* Light theme finishing: preserve the video while keeping text and controls legible. */
+:root[data-theme="light"] .character-stage {
+  background: #e7e0ef;
+}
+
+:root[data-theme="light"] .character-stage::after {
+  background:
+    linear-gradient(90deg, rgba(244, 241, 248, 0.97) 0%, rgba(244, 241, 248, 0.91) 36%, rgba(244, 241, 248, 0.62) 62%, rgba(244, 241, 248, 0.16) 100%),
+    linear-gradient(0deg, rgba(244, 241, 248, 0.93) 0%, rgba(244, 241, 248, 0.24) 42%, rgba(244, 241, 248, 0.12) 100%);
+}
+
+:root[data-theme="light"] .hero h1 span:not(.title-period) {
+  background: linear-gradient(125deg, #39294f 8%, #674d91 62%, #795ba8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .hero-tagline {
+  color: #30243f;
+}
+
+:root[data-theme="light"] .hero-intro {
+  color: #4a3f5d;
+}
+
+:root[data-theme="light"] .hero .button-secondary,
+:root[data-theme="light"] .hero .video-sound-toggle {
+  border-color: rgba(75, 56, 101, 0.24);
+  background: rgba(251, 249, 254, 0.88);
+  color: #2c213a;
+}
+
+:root[data-theme="light"] .hero .hero-profile-link {
+  color: #493c5d;
+}
+
+:root[data-theme="light"] .hero .hero-profile-link:hover {
+  color: #1e162b;
+}
+
+:root[data-theme="light"] .hero-status {
+  border-color: rgba(108, 79, 164, 0.25);
+  background: rgba(108, 79, 164, 0.08);
+  color: #523787;
+}
+
+:root[data-theme="light"] .theme-toggle svg,
+:root[data-theme="light"] .nav-contact span,
+:root[data-theme="light"] .hero .button-secondary span,
+:root[data-theme="light"] .video-sound-toggle svg {
+  color: var(--accent-plum-deep);
+  stroke: var(--accent-plum-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
