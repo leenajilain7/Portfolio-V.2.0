@@ -158,6 +158,18 @@
   background: rgba(108, 79, 164, 0.17);
 }
 
+/* Let the leadership photo strip scroll inside its own track on narrow screens. */
+.leadership-content,
+.community-galleries,
+.community-gallery {
+  min-width: 0;
+}
+
+.community-photo-grid {
+  width: 100%;
+  max-width: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root,
   :root * {
