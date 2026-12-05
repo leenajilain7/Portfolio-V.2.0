@@ -53,6 +53,40 @@
   stroke: var(--accent-plum-deep);
 }
 
+/* Editorial leadership, writing, certificate and photo surfaces. */
+:root[data-theme="light"] .leadership-row-featured {
+  background: linear-gradient(90deg, rgba(108, 79, 164, 0.07), transparent 72%);
+}
+
+:root[data-theme="light"] .community-photo-image {
+  background: var(--media-stage-bg);
+}
+
+:root[data-theme="light"] .community-photo-caption b,
+:root[data-theme="light"] .community-gallery-foss .gallery-heading h3 {
+  color: var(--accent-plum-deep);
+}
+
+:root[data-theme="light"] .photo-preview,
+:root[data-theme="light"] .certificate-preview {
+  box-shadow: 0 28px 90px rgba(34, 22, 54, 0.28);
+}
+
+:root[data-theme="light"] .photo-preview-footer {
+  background: rgba(251, 249, 254, 0.96);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .certification-toggle,
+:root[data-theme="light"] .writing-profile-button {
+  background: var(--bg-surface);
+}
+
+:root[data-theme="light"] .certification-toggle span,
+:root[data-theme="light"] .writing-profile-button span {
+  color: var(--accent-plum-deep);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root,
   :root * {
