@@ -1,7 +1,7 @@
 export type PortfolioProject = {
   repository: string;
   name: string;
-  group: "featured" | "more" | "empty";
+  group: "featured" | "more";
   category: string;
   description: string;
   technologies: string[];
@@ -167,21 +167,5 @@ export const portfolioProjects: PortfolioProject[] = [
     description:
       "A fork of a Hacktoberfest contribution repository containing programming examples and algorithms, including C and C++ directories.",
     technologies: ["C", "C++"],
-  },
-  {
-    repository: "BIdhaven",
-    name: "BIdhaven",
-    group: "empty",
-    category: "Empty repository",
-    description: "No README or source files were present in the selected repository.",
-    technologies: [],
-  },
-  {
-    repository: "Online-Bidding-System",
-    name: "Online-Bidding-System",
-    group: "empty",
-    category: "Empty repository",
-    description: "No README or source files were present in the selected repository.",
-    technologies: [],
   },
 ];

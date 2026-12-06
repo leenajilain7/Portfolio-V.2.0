@@ -2,7 +2,6 @@ import { portfolioProjects, type PortfolioProject } from "@/data/projects";
 
 const featuredProjects = portfolioProjects.filter((project) => project.group === "featured");
 const moreProjects = portfolioProjects.filter((project) => project.group === "more");
-const emptyProjects = portfolioProjects.filter((project) => project.group === "empty");
 
 function ProjectCard({ project, index }: { project: PortfolioProject; index: number }) {
   const displayIndex = String(index + 1).padStart(2, "0");
@@ -73,12 +72,6 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      <div className="empty-projects" aria-label="Empty repositories">
-        <span className="empty-project-label">Not published yet</span>
-        <p>{emptyProjects.map((project, index) => (
-          <span key={project.repository}>{index > 0 && " · "}<a href={`https://github.com/leenajilain7/${project.repository}`} target="_blank" rel="noreferrer" title={project.description}>{project.name}</a></span>
-        ))}</p>
-      </div>
     </section>
   );
 }
