@@ -58,6 +58,9 @@ export function resolvePortfolioQuestion(question, previousEntryId, knowledge, l
   if (/\b(uploaded|private|confidential)\b.*\b(document|file|resume|résumé|pdf)\b|\b(show|open|give|send|download|retrieve)\b.*\b(resume|résumé|cv|private document|uploaded file)\b/.test(normalized)) {
     return { text: "I can’t provide private documents or files through this chatbot. I can answer questions using the verified information shown in Leena’s portfolio." };
   }
+  if (/\bcocolearn\b/.test(normalized)) {
+    return { text: "Leena’s interview notes mark Cocolearn details as confidential, so I can’t share project-specific information about it here. I can tell you about the public projects listed in her portfolio." };
+  }
 
   const isFollowUp = /\b(there|that|those|them|it|more|also|what about)\b/.test(normalized);
   const previousEntry = previousEntryId ? knowledge.find((entry) => entry.id === previousEntryId) : undefined;

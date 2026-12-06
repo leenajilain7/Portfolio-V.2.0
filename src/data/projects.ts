@@ -7,6 +7,7 @@ export type PortfolioProject = {
   technologies: string[];
   note?: string;
   screenshot?: string;
+  liveUrl?: string;
 };
 
 /** Curated from the public repository README files, source trees, and project configuration. */
@@ -85,6 +86,7 @@ export const portfolioProjects: PortfolioProject[] = [
     description:
       "A React and TypeScript portfolio project built with Vite and Tailwind CSS; the repository README identifies shadcn/ui among its tools.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    liveUrl: "https://leenajilain.vercel.app",
   },
   {
     repository: "Portfolio-V.2.0",

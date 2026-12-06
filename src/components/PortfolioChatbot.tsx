@@ -6,7 +6,7 @@ import { answerPortfolioQuestion } from "@/data/chatbotKnowledge";
 type ChatMessage = { id: number; role: "assistant" | "user"; text: string };
 
 const suggestedQuestions = [
-  { group: "About Leena", questions: ["Where is Leena from?", "Tell me about Leena.", "What are her interests?", "What are her strengths?"] },
+  { group: "About Leena", questions: ["Where is Leena from?", "Tell me about Leena.", "What are her interests?", "What are her strengths?", "What is one area she is improving?"] },
   { group: "Education", questions: ["Where does she study?", "What degree is she following?", "What is her academic background?"] },
   { group: "Experience", questions: ["Where has she worked?", "Tell me about her experience at QuickMan.", "What were her responsibilities?", "What was her previous position?"] },
   { group: "Technical Skills", questions: ["What programming languages does she know?", "Does she know Flutter?", "Does she have React and Next.js experience?", "What backend technologies has she used?"] },
@@ -91,8 +91,12 @@ export function PortfolioChatbot() {
             <h2 id="chatbot-title">Ask about Leena</h2>
           </div>
           <div className="chatbot-header-actions">
-            <button className="chatbot-reset" type="button" onClick={resetConversation} aria-label="Start a new conversation" title="Start a new conversation">↻</button>
-            <button className="chatbot-close" type="button" onClick={closeChat} aria-label="Close portfolio chat">×</button>
+            <button className="chatbot-reset" type="button" onClick={resetConversation} aria-label="Start a new conversation" title="Start a new conversation">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8a6.5 6.5 0 1 0 1 4M16 4v4h-4" /></svg>
+            </button>
+            <button className="chatbot-close" type="button" onClick={closeChat} aria-label="Close portfolio chat">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
+            </button>
           </div>
         </header>
 
@@ -119,12 +123,15 @@ export function PortfolioChatbot() {
 
         <div className="chatbot-composer">
           <label className="sr-only" htmlFor="chatbot-suggested-question">Suggested questions about Leena</label>
-          <select id="chatbot-suggested-question" value={selectedQuestion} onChange={(event) => { const question = event.target.value; setSelectedQuestion(question); if (question) ask(question); }} disabled={typing}>
-            <option value="">What would you like to know about Leena?</option>
-            {suggestedQuestions.map(({ group, questions }) => (
-              <optgroup label={group} key={group}>{questions.map((question) => <option value={question} key={question}>{question}</option>)}</optgroup>
-            ))}
-          </select>
+          <div className="chatbot-select-wrap">
+            <select id="chatbot-suggested-question" value={selectedQuestion} onChange={(event) => { const question = event.target.value; setSelectedQuestion(question); if (question) ask(question); }} disabled={typing}>
+              <option value="">What would you like to know about Leena?</option>
+              {suggestedQuestions.map(({ group, questions }) => (
+                <optgroup label={group} key={group}>{questions.map((question) => <option value={question} key={question}>{question}</option>)}</optgroup>
+              ))}
+            </select>
+            <svg className="chatbot-select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" /></svg>
+          </div>
           <form className="chatbot-form" onSubmit={submitQuestion}>
             <label className="sr-only" htmlFor="chatbot-question">Ask a question about Leena</label>
             <textarea

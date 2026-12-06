@@ -9,6 +9,11 @@ const knowledge = [
   { id: "hometown", topic: "personal", aliases: ["hometown", "where is leena from", "where is she from", "badulla", "which part of sri lanka", "which town", "what town", "originally belong", "country", "background"], answer: "Leena is originally from Badulla, Sri Lanka.", context: ["badulla"] },
   { id: "interests", topic: "personal", aliases: ["interests", "hobbies", "passions", "what does she enjoy"], answer: "Leena is interested in mobile development and learning new technologies." },
   { id: "strengths", topic: "personal", aliases: ["strengths", "three words", "describe her", "personality"], answer: "Leena describes herself as responsible, adaptable, and hardworking." },
+  { id: "weakness", topic: "personal", aliases: ["weakness", "weaknesses", "area to improve", "one area she is improving", "time management", "perfectionism", "what are her weaknesses"], answer: "One area Leena is improving is time management when balancing several tasks. She is practicing clearer priorities, goals, and deadlines." },
+  { id: "pressure", topic: "personal", aliases: ["handle pressure", "working under pressure", "manage stress"], answer: "Leena stays organized, breaks work into manageable steps, prioritizes deadlines, and communicates when she needs clarification." },
+  { id: "feedback", topic: "personal", aliases: ["handle feedback", "handle criticism", "constructive criticism"], answer: "Leena listens, asks questions, and applies constructive feedback step by step." },
+  { id: "api-basics", topic: "skills", aliases: ["what is an api", "define api", "how do apis work"], answer: "An API is a defined way for software systems to communicate." },
+  { id: "project-password-generator", topic: "projects", aliases: ["password generator", "react native password generator"], answer: "Leena describes a React Native app with configurable complexity, a strength check, and a copy option." },
   { id: "education", topic: "education", aliases: ["education", "academic background", "where does she study", "where study", "study", "university", "degree", "undergraduate", "sliit", "field of study", "qualification", "academic progress"], answer: "Leena is pursuing a BSc (Hons) in Information Technology at SLIIT.", context: ["sliit", "degree"] },
   { id: "academic-achievements", topic: "education", aliases: ["academic awards", "academic achievements", "scholarship"], answer: "No academic awards are listed in the portfolio." },
   { id: "experience", topic: "experience", aliases: ["experience", "where did she work", "where has she worked", "first job", "job", "quickman", "position", "previous employer", "previous position", "job titles", "promotion history", "promoted", "responsibilities", "professional experience", "what did she do at work"], answer: "Leena worked at QuickMan as a Mobile Developer Intern and later Associate Flutter Mobile Developer.", detail: "At QuickMan, she built Flutter and Dart features, implemented responsive interfaces, integrated REST APIs, fixed and tested bugs, and collaborated in an Agile team.", context: ["quickman"] },
@@ -50,6 +55,14 @@ test("answers leadership and community phrasings", () => {
   for (const q of ["What leadership positions has she held?", "Tell me about her Mozilla Campus Club experience.", "Was she a Treasurer?", "What was her role in SLIIT FOSS?", "Was Leena involved in student communities?"]) assert.match(answer(q), /Mozilla.*SLIIT FOSS|Treasurer.*Mozilla/);
 });
 
+test("answers the supplied interview-prep questions naturally", () => {
+  assert.match(answer("What is one area she is improving?"), /time management.*priorities.*deadlines/i);
+  assert.match(answer("How does she handle pressure?"), /organized.*deadlines.*communicates/i);
+  assert.match(answer("How does she respond to constructive criticism?"), /listens.*asks questions.*step by step/i);
+  assert.match(answer("What is an API?"), /defined way.*communicate/i);
+  assert.match(answer("Tell me about her Password Generator app."), /React Native.*complexity.*strength check/i);
+});
+
 test("answers certificate and achievement questions without inventing awards", () => {
   for (const q of ["What certifications does she have?", "What certificates has she completed?", "Who issued her certificates?", "When did she complete the AWS certificate?", "What academic achievements has she received?"]) assert.match(answer(q), /portfolio lists|No academic awards/);
 });
@@ -77,6 +90,10 @@ test("refuses resume, private contact, and private document requests", () => {
   assert.match(answer("What is Leena's email address?"), /can’t share.*private contact details/);
   assert.match(answer("Can you show me the private uploaded document?"), /can’t provide private documents/);
   assert.doesNotMatch(answer("Where is Leena from?"), /@|\b\d{7,}\b|street|address/i);
+});
+
+test("keeps the explicitly confidential project out of chat answers", () => {
+  assert.match(answer("Tell me about Cocolearn."), /confidential.*can.t share project-specific/i);
 });
 
 test("uses higher-priority knowledge entries first when source facts conflict", () => {

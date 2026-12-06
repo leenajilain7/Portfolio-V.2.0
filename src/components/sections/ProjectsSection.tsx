@@ -66,7 +66,8 @@ export function ProjectsSection() {
             <p>{project.description}</p>
             <div className="more-project-bottom">
               <span>{project.technologies.length ? project.technologies.join(" · ") : "Repository contents"}</span>
-              <a href={`https://github.com/leenajilain7/${project.repository}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>↗</a>
+              {project.liveUrl && <a className="more-project-live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>}
+              <a href={`https://github.com/leenajilain7/${project.repository}`} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`}>↗</a>
             </div>
           </article>
         ))}
