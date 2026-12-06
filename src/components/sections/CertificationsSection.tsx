@@ -123,7 +123,7 @@ export function CertificationsSection() {
       <div className="certifications-content">
         <div className="certifications-heading-row" data-reveal>
           <div className="section-heading certifications-heading">
-            <p className="section-kicker">05 / LEARNING &amp; DEVELOPMENT</p>
+            <p className="section-kicker">04 / LEARNING &amp; DEVELOPMENT</p>
             <h2 id="certifications-title">Certifications &amp;<br /><em>Achievements</em></h2>
             <p>A collection of courses and learning milestones gathered along the way.</p>
           </div>

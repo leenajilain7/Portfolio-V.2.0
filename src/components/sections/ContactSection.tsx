@@ -107,7 +107,7 @@ export function ContactSection() {
     <section className="contact-section" id="contact" aria-labelledby="contact-title">
       <div className="contact-content">
         <div className="contact-intro" data-reveal>
-          <p className="section-kicker">09 / LET&apos;S CONNECT</p>
+          <p className="section-kicker">08 / LET&apos;S CONNECT</p>
           <h2 id="contact-title">Have a project<br /><em>in mind?</em></h2>
           <p className="contact-lead">I&apos;m always glad to connect about thoughtful software, mobile development, and new opportunities. Choose a profile below to reach me there.</p>
 

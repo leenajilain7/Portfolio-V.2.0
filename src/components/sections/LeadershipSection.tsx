@@ -33,7 +33,7 @@ export function LeadershipSection() {
     <section className="leadership-section" id="leadership" aria-labelledby="leadership-title">
       <div className="leadership-content">
         <div className="section-heading leadership-heading" data-reveal>
-          <p className="section-kicker">04 / COMMUNITY &amp; LEADERSHIP</p>
+          <p className="section-kicker">03 / COMMUNITY &amp; LEADERSHIP</p>
           <h2 id="leadership-title">Leadership &amp;<br /><em>Extracurricular Activities</em></h2>
           <p className="leadership-intro">Contributing to student communities through committee and team roles.</p>
         </div>

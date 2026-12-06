@@ -6,6 +6,7 @@
   --bg-elevated: #100e19;
   --bg-surface: #171424;
   --bg-surface-2: #1f1b30;
+  --bg-leadership: #241d36;
   --bg-glass: rgba(12, 10, 20, 0.78);
   --nav-mobile-bg: rgba(12, 10, 20, 0.96);
   --border-subtle: rgba(218, 204, 255, 0.09);
@@ -51,6 +52,7 @@
   --bg-elevated: #ebe5f3;
   --bg-surface: #fbf9fe;
   --bg-surface-2: #efe8f7;
+  --bg-leadership: #f6effb;
   --bg-glass: rgba(244, 241, 248, 0.86);
   --nav-mobile-bg: rgba(244, 241, 248, 0.97);
   --border-subtle: rgba(53, 41, 68, 0.11);
@@ -700,12 +702,18 @@ main[id] {
 }
 
 .experience-section,
-.leadership-section,
 .skills-section,
 .writing-section {
   position: relative;
   padding: 104px clamp(20px, 5vw, 48px);
   background: radial-gradient(circle at 85% 12%, var(--elevated-glow), transparent 46%), var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.leadership-section {
+  position: relative;
+  padding: 104px clamp(20px, 5vw, 48px);
+  background: radial-gradient(circle at 15% 10%, var(--elevated-glow), transparent 42%), var(--bg-leadership);
   border-top: 1px solid var(--border-subtle);
 }
 
