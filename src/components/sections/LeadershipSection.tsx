@@ -4,29 +4,32 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { communityGalleries, leadershipRoles } from "@/data/leadership";
 
-type PhotoSelection = { galleryIndex: number; photoIndex: number };
+const allCommunityPhotos = communityGalleries.flatMap((gallery) =>
+  gallery.photos.map((photo) => ({
+    ...photo,
+    organization: gallery.organization,
+  })),
+);
 
 export function LeadershipSection() {
-  const [selectedPhoto, setSelectedPhoto] = useState<PhotoSelection | null>(null);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const currentGallery = selectedPhoto ? communityGalleries[selectedPhoto.galleryIndex] : null;
-  const currentPhoto = currentGallery?.photos[selectedPhoto?.photoIndex ?? 0] ?? null;
+  const currentPhoto = selectedPhotoIndex !== null ? allCommunityPhotos[selectedPhotoIndex] : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog || !selectedPhoto || dialog.open) return;
+    if (!dialog || selectedPhotoIndex === null || dialog.open) return;
     dialog.showModal();
-  }, [selectedPhoto]);
+  }, [selectedPhotoIndex]);
 
   function closePreview() {
     dialogRef.current?.close();
-    setSelectedPhoto(null);
+    setSelectedPhotoIndex(null);
   }
 
   function movePreview(direction: -1 | 1) {
-    if (!selectedPhoto || !currentGallery) return;
-    const photoIndex = (selectedPhoto.photoIndex + direction + currentGallery.photos.length) % currentGallery.photos.length;
-    setSelectedPhoto({ ...selectedPhoto, photoIndex });
+    if (selectedPhotoIndex === null) return;
+    setSelectedPhotoIndex((selectedPhotoIndex + direction + allCommunityPhotos.length) % allCommunityPhotos.length);
   }
 
   return (
@@ -61,41 +64,39 @@ export function LeadershipSection() {
         </div>
 
         <div className="community-galleries">
-          {communityGalleries.map((gallery, galleryIndex) => (
-            <div className={`community-gallery${galleryIndex === 0 ? " community-gallery-mozilla" : " community-gallery-foss"}`} key={gallery.organization}>
-              <div className="gallery-heading" data-reveal><h3>{gallery.organization}</h3></div>
-              <div className="community-photo-grid">
-                {gallery.photos.map((photo, index) => (
-                  <button className="community-photo-card" type="button" key={photo.src} onClick={() => setSelectedPhoto({ galleryIndex, photoIndex: index })} aria-label={`View ${photo.caption} from ${gallery.organization}`} data-reveal>
-                    <span className="community-photo-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 43vw, 360px" /></span>
-                    <span className="community-photo-caption"><span>{photo.caption}</span><b aria-hidden="true">↗</b></span>
-                  </button>
-                ))}
-              </div>
+          <div className="community-gallery">
+            <div className="gallery-heading" data-reveal><h3>Beyond Academics</h3></div>
+            <div className="community-photo-grid">
+              {allCommunityPhotos.map((photo, index) => (
+                <button className="community-photo-card" type="button" key={photo.src} onClick={() => setSelectedPhotoIndex(index)} aria-label={`View ${photo.caption} from ${photo.organization}`} data-reveal>
+                  <span className="community-photo-image"><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 600px) 88vw, (max-width: 900px) 43vw, 360px" /></span>
+                  <span className="community-photo-caption"><span>{photo.caption}</span><b aria-hidden="true">↗</b></span>
+                </button>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
       <dialog
-        className={`photo-preview${selectedPhoto?.galleryIndex === 1 ? " photo-preview-foss" : " photo-preview-mozilla"}`}
+        className="photo-preview"
         ref={dialogRef}
-        aria-label={currentGallery ? `${currentGallery.organization} photo gallery` : "Community photograph preview"}
-        onClose={() => setSelectedPhoto(null)}
+        aria-label={currentPhoto ? `${currentPhoto.organization} photo gallery` : "Community photograph preview"}
+        onClose={() => setSelectedPhotoIndex(null)}
         onClick={(event) => { if (event.target === event.currentTarget) closePreview(); }}
         onKeyDown={(event) => {
           if (event.key === "ArrowLeft") { event.preventDefault(); movePreview(-1); }
           if (event.key === "ArrowRight") { event.preventDefault(); movePreview(1); }
         }}
       >
-        {currentPhoto && selectedPhoto && currentGallery && <div className="photo-preview-inner">
+        {currentPhoto && selectedPhotoIndex !== null && <div className="photo-preview-inner">
           <button className="photo-preview-close" type="button" onClick={closePreview} aria-label="Close photograph preview">×</button>
-          <Image src={currentPhoto.src} alt={`${currentGallery.organization}. ${currentPhoto.alt}`} fill sizes="96vw" />
+          <Image src={currentPhoto.src} alt={`${currentPhoto.organization}. ${currentPhoto.alt}`} fill sizes="96vw" />
           <div className="photo-preview-footer">
             <p>{currentPhoto.caption}</p>
             <div className="photo-preview-navigation" aria-label="Photo navigation">
               <button type="button" onClick={() => movePreview(-1)} aria-label="Previous photograph">←</button>
-              <span>{String(selectedPhoto.photoIndex + 1).padStart(2, "0")} / {String(currentGallery.photos.length).padStart(2, "0")}</span>
+              <span>{String(selectedPhotoIndex + 1).padStart(2, "0")} / {String(allCommunityPhotos.length).padStart(2, "0")}</span>
               <button type="button" onClick={() => movePreview(1)} aria-label="Next photograph">→</button>
             </div>
           </div>

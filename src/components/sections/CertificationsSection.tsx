@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { achievements, certifications, type Certification } from "@/data/certifications";
 
 function CertificationCard({
@@ -59,10 +59,7 @@ function CertificationCard({
 
 export function CertificationsSection() {
   const [expanded, setExpanded] = useState(false);
-  const [showAllCards, setShowAllCards] = useState(false);
-  const [gridMaxHeight, setGridMaxHeight] = useState<number | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<Certification | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -70,44 +67,13 @@ export function CertificationsSection() {
     if (selectedCertificate && dialog && !dialog.open) dialog.showModal();
   }, [selectedCertificate]);
 
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    const measureGrid = () => {
-      const cards = Array.from(grid.children) as HTMLElement[];
-      if (!cards.length) return;
-
-      let height = grid.scrollHeight;
-      if (!expanded) {
-        const firstTop = cards[0].offsetTop;
-        const firstRow = cards.filter((card) => Math.abs(card.offsetTop - firstTop) < 2);
-        const rowBottom = Math.max(...firstRow.map((card) => card.offsetTop + card.offsetHeight));
-        height = rowBottom - grid.offsetTop;
-      }
-      setGridMaxHeight(height);
-    };
-
-    measureGrid();
-    const observer = new ResizeObserver(measureGrid);
-    observer.observe(grid);
-    Array.from(grid.children).forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, [expanded, showAllCards]);
-
   function closePreview() {
     previewRef.current?.close();
     setSelectedCertificate(null);
   }
 
   function toggleExpanded() {
-    if (expanded) {
-      setExpanded(false);
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setShowAllCards(false);
-      return;
-    }
-    setShowAllCards(true);
-    setExpanded(true);
+    setExpanded((prev) => !prev);
   }
 
   const imageAlt = selectedCertificate
@@ -139,19 +105,10 @@ export function CertificationsSection() {
           </button>
         </div>
 
-        <div
-          className="certification-grid-viewport"
-          style={{ maxHeight: gridMaxHeight === null ? undefined : `${gridMaxHeight}px` }}
-          onTransitionEnd={(event) => {
-            if (event.target === event.currentTarget && event.propertyName === "max-height" && !expanded) {
-              setShowAllCards(false);
-            }
-          }}
-        >
+        <div className="certification-grid-viewport">
           <div
-            className={`certification-grid${showAllCards ? " is-showing-all" : ""}`}
+            className={`certification-grid${expanded ? " is-showing-all" : ""}`}
             id="certification-grid"
-            ref={gridRef}
             aria-label="Certifications and achievements"
           >
           {certifications.map((certificate) => (

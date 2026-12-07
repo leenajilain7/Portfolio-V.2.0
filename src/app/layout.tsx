@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./theme-polish.css";
+import "./chatbot.css";
 
 export const metadata: Metadata = {
   title: "Leena Jilain — Software Developer",

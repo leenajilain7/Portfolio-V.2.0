@@ -1,12 +1,23 @@
-/* Light theme finishing: preserve the video while keeping text and controls legible. */
+/* Preserve hero text contrast without washing out the video. */
+:root:not([data-theme="light"]) .character-stage::after {
+  background:
+    linear-gradient(90deg, rgba(9, 8, 15, 0.44) 0%, rgba(9, 8, 15, 0.33) 36%, rgba(16, 13, 28, 0.09) 64%, transparent 100%),
+    linear-gradient(0deg, rgba(9, 8, 15, 0.25) 0%, rgba(9, 8, 15, 0.04) 42%, transparent 100%);
+}
+
+:root:not([data-theme="light"]) .hero-video,
+:root[data-theme="light"] .hero-video {
+  filter: none;
+}
+
 :root[data-theme="light"] .character-stage {
   background: #e7e0ef;
 }
 
 :root[data-theme="light"] .character-stage::after {
   background:
-    linear-gradient(90deg, rgba(244, 241, 248, 0.97) 0%, rgba(244, 241, 248, 0.91) 36%, rgba(244, 241, 248, 0.62) 62%, rgba(244, 241, 248, 0.16) 100%),
-    linear-gradient(0deg, rgba(244, 241, 248, 0.93) 0%, rgba(244, 241, 248, 0.24) 42%, rgba(244, 241, 248, 0.12) 100%);
+    linear-gradient(90deg, rgba(244, 241, 248, 0.18) 0%, rgba(244, 241, 248, 0.12) 36%, rgba(244, 241, 248, 0.03) 64%, transparent 100%),
+    linear-gradient(0deg, rgba(244, 241, 248, 0.1) 0%, rgba(244, 241, 248, 0.03) 42%, transparent 100%);
 }
 
 :root[data-theme="light"] .hero h1 span:not(.title-period) {

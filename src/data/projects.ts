@@ -1,10 +1,11 @@
 export type PortfolioProject = {
-  repository: string;
+  repository?: string;
   name: string;
-  group: "featured" | "more";
+  group: "featured" | "more" | "empty";
   category: string;
   description: string;
   technologies: string[];
+  startedYear: 2024 | 2025 | 2026;
   note?: string;
   screenshot?: string;
   liveUrl?: string;
@@ -13,10 +14,21 @@ export type PortfolioProject = {
 /** Curated from the public repository README files, source trees, and project configuration. */
 export const portfolioProjects: PortfolioProject[] = [
   {
+    name: "QuickMan Mobile Application",
+    group: "featured",
+    category: "Industry Project",
+    startedYear: 2026,
+    description:
+      "Developed a Flutter-based business management mobile application for merchants and customers, supporting inventory workflows (Goods Receive, Goods Return, Stock Adjustment, Stock Transfer), payment management, product reviews, and team member management.",
+    technologies: ["Flutter", "Dart", "Git", "GitHub", "Jira", "Figma"],
+    note: "Industry project · Mobile Developer Intern",
+  },
+  {
     repository: "adultcare",
     name: "Elder Bliss",
     group: "featured",
     category: "Team full-stack application",
+    startedYear: 2025,
     description:
       "A role-based adult care management system for guardians, adults, caregivers, and administrators. Leena’s documented team module covers care reservations and payments.",
     technologies: ["React", "Node.js", "Express", "MongoDB"],
@@ -26,6 +38,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "TaskFlow",
     group: "featured",
     category: "Native iOS application",
+    startedYear: 2025,
     description:
       "A SwiftUI task manager with task planning, local reminders, statistics, appearance settings, and on-device persistence.",
     technologies: ["Swift", "SwiftUI", "SwiftData", "Swift Charts"],
@@ -37,6 +50,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "FinMate",
     group: "featured",
     category: "Android application",
+    startedYear: 2025,
     description:
       "A Kotlin Android personal finance app. Its repository description lists income and expense tracking, budgets, summaries, reminders, and transaction categories; the README itself currently contains only the project title.",
     technologies: ["Kotlin", "Android"],
@@ -46,6 +60,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "BMI Calculator",
     group: "featured",
     category: "Mobile learning project",
+    startedYear: 2024,
     description:
       "A Flutter app that calculates BMI from entered height and weight, with gender selection and adjustable age and weight controls. The README describes it as practice in UI development, state management, and basic calculations.",
     technologies: ["Flutter", "Dart"],
@@ -55,6 +70,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "ClubSphere",
     group: "more",
     category: "Forked full-stack project",
+    startedYear: 2025,
     description:
       "The README describes a campus communities and events platform with student, organizer, and administrator flows. This selected repository is marked as a fork.",
     technologies: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
@@ -65,6 +81,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Online Bidding Site",
     group: "more",
     category: "Forked Java web project",
+    startedYear: 2024,
     description:
       "The README describes servlet/JSP auction flows for account access, listings, bids, and profile management. The repository is a fork and points to the upstream project by 3hal0n.",
     technologies: ["Java", "Servlets", "JSP"],
@@ -75,6 +92,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Luxury Car Rental App Design",
     group: "more",
     category: "UI/UX design",
+    startedYear: 2025,
     description: "A repository linking to a Figma design for a luxury car rental app.",
     technologies: ["Figma"],
   },
@@ -83,6 +101,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Portfolio",
     group: "more",
     category: "Web portfolio",
+    startedYear: 2025,
     description:
       "A React and TypeScript portfolio project built with Vite and Tailwind CSS; the repository README identifies shadcn/ui among its tools.",
     technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
@@ -93,6 +112,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Portfolio V.2.0",
     group: "more",
     category: "Current portfolio source",
+    startedYear: 2026,
     description: "The Next.js App Router source repository for this portfolio website.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     note: "This is the current portfolio repository.",
@@ -102,6 +122,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Password Generator",
     group: "more",
     category: "React Native starter",
+    startedYear: 2024,
     description:
       "A React Native Community CLI starter repository. Its README is the default getting-started guide and does not document a password-generation feature.",
     technologies: ["React Native", "TypeScript"],
@@ -112,6 +133,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Roll the Dice",
     group: "more",
     category: "React Native project",
+    startedYear: 2024,
     description:
       "A React Native repository with dice-face image assets. Its README is the default React Native setup guide, so the card makes no further feature claims.",
     technologies: ["React Native", "TypeScript"],
@@ -121,6 +143,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Tic-Tac-Toe App",
     group: "more",
     category: "React Native starter project",
+    startedYear: 2024,
     description:
       "A React Native repository whose README remains the default setup guide; it is listed as a starter project rather than a verified finished game.",
     technologies: ["React Native", "TypeScript"],
@@ -130,6 +153,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "HackerRank C Solutions",
     group: "more",
     category: "Coding practice · fork",
+    startedYear: 2024,
     description:
       "A forked collection of C solutions for HackerRank practice problems.",
     technologies: ["C", "C++"],
@@ -139,6 +163,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Hacktoberfest 2021",
     group: "more",
     category: "Open-source contribution · fork",
+    startedYear: 2025,
     description:
       "A fork of a community Hacktoberfest repository inviting contributions of basic programs across several languages.",
     technologies: ["Open source", "Multiple languages"],
@@ -148,6 +173,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Hacktoberfest 2022",
     group: "more",
     category: "Open-source contribution · fork",
+    startedYear: 2025,
     description:
       "A small forked repository. Its README contains only the heading “Hacktoberfest-2021,” so no additional project details are claimed.",
     technologies: ["Python"],
@@ -157,6 +183,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Matrix Manipulation",
     group: "more",
     category: "Programming exercises · fork",
+    startedYear: 2024,
     description:
       "A forked collection of matrix manipulation examples; its README names C, C++, Java, and Python.",
     technologies: ["C", "C++", "Java", "Python"],
@@ -166,6 +193,7 @@ export const portfolioProjects: PortfolioProject[] = [
     name: "Open Source Contribution",
     group: "more",
     category: "Contribution collection · fork",
+    startedYear: 2025,
     description:
       "A fork of a Hacktoberfest contribution repository containing programming examples and algorithms, including C and C++ directories.",
     technologies: ["C", "C++"],

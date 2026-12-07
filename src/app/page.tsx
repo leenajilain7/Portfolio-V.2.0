@@ -8,6 +8,7 @@ import { TechnicalWritingSection } from "@/components/sections/TechnicalWritingS
 import { HeroSection } from "@/components/HeroSection";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PortfolioChatbot } from "@/components/PortfolioChatbot";
 
 export default function Home() {
   return (
@@ -89,6 +90,7 @@ export default function Home() {
       <TechnicalWritingSection />
       <ContactSection />
       <footer className="site-footer"><span>© {new Date().getFullYear()} Leena Jilain</span><span>MADE WITH CARE <b>✳</b></span></footer>
+      <PortfolioChatbot />
     </RevealOnScroll>
   );
 }
