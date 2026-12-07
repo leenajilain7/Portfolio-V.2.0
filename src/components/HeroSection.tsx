@@ -6,7 +6,9 @@ import { certifications } from "@/data/certifications";
 import { portfolioProjects } from "@/data/projects";
 
 const videoPath = "/videos/leena-hero.mp4";
-const documentedProjectsCount = portfolioProjects.filter((project) => project.group !== "empty").length;
+const documentedProjectsCount = portfolioProjects.filter(
+  (project) => project.group === "featured" || project.group === "more",
+).length;
 
 export function HeroSection() {
   const [muted, setMuted] = useState(true);
