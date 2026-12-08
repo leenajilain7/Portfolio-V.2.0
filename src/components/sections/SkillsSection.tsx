@@ -4,7 +4,7 @@ export function SkillsSection() {
   return (
     <section className="skills-section" id="skills" aria-labelledby="skills-title">
       <div className="skills-heading" data-reveal>
-        <p className="section-kicker">05 / TECHNICAL ARCHITECTURE</p>
+        <p className="section-kicker">06 / TECHNICAL ARCHITECTURE</p>
         <h2 id="skills-title">Technical <em>Skills</em></h2>
         <p className="skills-intro">A growing toolkit for building useful digital experiences across mobile and web.</p>
       </div>

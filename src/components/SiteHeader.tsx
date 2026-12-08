@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const links = ["About", "Experience", "Leadership", "Certifications", "Skills", "Projects", "Writing", "Contact"];
+const links = ["About", "Experience", "Projects", "Leadership", "Certifications", "Skills", "Writing", "Contact"];
 
 type ThemeMode = "dark" | "light";
 

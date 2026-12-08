@@ -65,7 +65,7 @@ export function ProjectsSection() {
   return (
     <section className="projects-section" id="projects" aria-labelledby="projects-title">
       <div className="projects-heading" data-reveal>
-        <p className="section-kicker">06 / SELECTED WORKS</p>
+        <p className="section-kicker">03 / SELECTED WORKS</p>
         <h2 id="projects-title">Projects built<br /><em>with purpose.</em></h2>
         <p className="projects-intro">A selection of applications, learning projects, and open-source work from my public repositories.</p>
       </div>

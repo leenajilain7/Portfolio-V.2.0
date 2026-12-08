@@ -97,27 +97,6 @@ export const portfolioProjects: PortfolioProject[] = [
     technologies: ["Figma"],
   },
   {
-    repository: "Portfolio",
-    name: "Portfolio",
-    group: "more",
-    category: "Web portfolio",
-    startedYear: 2025,
-    description:
-      "A React and TypeScript portfolio project built with Vite and Tailwind CSS; the repository README identifies shadcn/ui among its tools.",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    liveUrl: "https://leenajilain.vercel.app",
-  },
-  {
-    repository: "Portfolio-V.2.0",
-    name: "Portfolio V.2.0",
-    group: "more",
-    category: "Current portfolio source",
-    startedYear: 2026,
-    description: "The Next.js App Router source repository for this portfolio website.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    note: "This is the current portfolio repository.",
-  },
-  {
     repository: "Password-Generator",
     name: "Password Generator",
     group: "more",

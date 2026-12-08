@@ -22,8 +22,8 @@ export default function Home() {
               className="about-photo"
               src="/images/leena-profile.jpg"
               alt="Portrait of Leena Jilain"
-              width={1200}
-              height={1600}
+              width={1776}
+              height={1775}
               sizes="(max-width: 760px) 88vw, (max-width: 1160px) 38vw, 420px"
             />
             <figcaption className="about-photo-caption">
@@ -83,10 +83,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <ProjectsSection />
       <LeadershipSection />
       <CertificationsSection />
       <SkillsSection />
-      <ProjectsSection />
       <TechnicalWritingSection />
       <ContactSection />
       <footer className="site-footer"><span>© {new Date().getFullYear()} Leena Jilain</span><span>MADE WITH CARE <b>✳</b></span></footer>
